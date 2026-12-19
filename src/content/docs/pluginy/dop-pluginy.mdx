@@ -15,39 +15,45 @@ Tyto pluginy tvoří "mozek" serveru a jsou vyžadovány většinou ostatních p
 
 <CardGrid>
     <LinkCard
-        title="Vault"
-        href="https://www.spigotmc.org/resources/vault.34315/"
-        target="_blank"
-        description="Absolutní nutnost. Slouží jako propojovací API pro ekonomiku, chat a oprávnění."
+        title="VaultUnlocked"
+        href="https://modrinth.com/plugin/vaultunlocked"
+        target="_blank" rel="noopener noreferrer"
+        description="Aktivně udržovaný nástupce původního Vaultu (zpětně kompatibilní, podpora 26.4 a Folie). Propojovací API pro ekonomiku, chat a oprávnění."
+    />
+    <LinkCard
+        title="PacketEvents"
+        href="https://modrinth.com/plugin/packetevents"
+        target="_blank" rel="noopener noreferrer"
+        description="Moderní, rychlá a multiplatformní knihovna pro práci s packety (Paper, Folia, Velocity). Vyžadována moderními pluginy jako GrimAC."
     />
     <LinkCard
         title="ProtocolLib"
         href="https://www.spigotmc.org/resources/protocollib.1997/"
-        target="_blank"
-        description="Knihovna pro manipulaci s packety. Vyžadována mnoha pluginy (Citizens, LibsDisguises, Anticheaty)."
+        target="_blank" rel="noopener noreferrer"
+        description="Klasická knihovna pro manipulaci s packety, stále vyžadována řadou starších pluginů (Citizens, LibsDisguises). Pro 26.x stahuj DEV buildy."
     />
     <LinkCard
         title="PlaceholderAPI (PAPI)"
         href="https://www.spigotmc.org/resources/placeholderapi.6245/"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Umožňuje používat tisíce proměnných (placeholderů) v chatu, tablistu, scoreboardu a menu."
     />
     <LinkCard
         title="LuckPerms"
         href="https://luckperms.net/download"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Nejlepší plugin pro správu práv (permissions). Má skvělý webový editor."
     />
     <LinkCard
         title="Spark"
         href="https://spark.lucko.me/download"
-        target="_blank"
-        description="Profiler pro diagnostiku lagu. Ukáže ti přesně, co zpomaluje server (CPU/RAM)."
+        target="_blank" rel="noopener noreferrer"
+        description="Profiler pro diagnostiku lagů (CPU/RAM). Na Paperu (1.21+ / 26.x) je již přímo vestavěný a není nutné ho instalovat zvlášť."
     />
     <LinkCard
         title="EssentialsX"
         href="https://essentialsx.net/downloads.html"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Základní sada příkazů (/home, /spawn, /warp). Doporučujeme stáhnout i doplňky jako EssentialsChat a EssentialsSpawn."
     />
 </CardGrid>
@@ -60,43 +66,49 @@ Pluginy pro správu mapy, ochranu a stavění.
     <LinkCard
         title="Chunky"
         href="https://hangar.papermc.io/pop4959/Chunky"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Kriticky důležitý plugin. Slouží k předgenerování světa, aby se server nelagoval při načítání nových chunků."
     />
     <LinkCard
         title="ChunkyBorder"
         href="https://modrinth.com/plugin/chunkyborder"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Doplněk pro Chunky. Nastaví pevnou hranici světa (World Border)."
     />
     <LinkCard
         title="CoreProtect"
         href="https://hangar.papermc.io/CORE/CoreProtect"
-        target="_blank"
-        description="Nejlepší nástroj pro logování bloků. Umožňuje zjistit, kdo co zničil a jednoduše to vrátit zpět (/co rollback)."
+        target="_blank" rel="noopener noreferrer"
+        description="Špičkový nástroj pro logování bloků (/co rollback). Open-source na GitHubu, předkompilované buildy pro nejnovější verze (26.x) jsou ale formou early-access na Patreonu (zdrojový kód lze zdarma zkompilovat)."
+    />
+    <LinkCard
+        title="Prism"
+        href="https://modrinth.com/plugin/prism"
+        target="_blank" rel="noopener noreferrer"
+        description="Plně bezplatná a moderní alternativa ke CoreProtectu pro logování bloků, truhlových interakcí a rollbacky."
     />
     <LinkCard
         title="WorldEdit"
         href="https://modrinth.com/plugin/worldedit"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Nástroj pro hromadné úpravy terénu a stavění."
     />
     <LinkCard
         title="FastAsyncWorldEdit (FAWE)"
         href="https://intellectualsites.github.io/download/fawe.html"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Výrazně rychlejší a šetrnější alternativa WorldEditu. Ideální na build server."
     />
     <LinkCard
         title="WorldGuard"
-        href="https://dev.bukkit.org/projects/worldguard"
-        target="_blank"
+        href="https://modrinth.com/plugin/worldguard"
+        target="_blank" rel="noopener noreferrer"
         description="Ochrana spawnu a jiných oblastí (regionů). Umožňuje zakázat PvP, ničení bloků atd."
     />
     <LinkCard
         title="GriefPrevention"
         href="https://modrinth.com/plugin/griefprevention"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description='Zlatá lopata. Umožňuje hráčům snadno si zabrat pozemek (claim) pomocí nástroje.'
     />
 </CardGrid>
@@ -107,31 +119,37 @@ Pluginy pro správu mapy, ochranu a stavění.
     <LinkCard
         title="GrimAC"
         href="https://hangar.papermc.io/GrimAnticheat/GrimAnticheat"
-        target="_blank"
-        description="Momentálně nejlepší free Anticheat pro moderní verze (včetně 26.3). Detekuje killaury, fly, speed a další hacky."
+        target="_blank" rel="noopener noreferrer"
+        description="Momentálně nejlepší free Anticheat pro moderní verze (včetně 26.4), využívá PacketEvents. Detekuje killaury, fly, speed a další hacky."
+    />
+    <LinkCard
+        title="CommandWhitelist"
+        href="https://modrinth.com/plugin/commandwhitelist"
+        target="_blank" rel="noopener noreferrer"
+        description="Bezplatný plugin pro skrytí příkazů a filtrování tab-complete na Paperu i Velocity."
     />
     <LinkCard
         title="LibertyBans"
         href="https://hangar.papermc.io/A248/LibertyBans"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Moderní trestací systém (bany, mutes, historie). Skvělá a bezplatná alternativa k LiteBans."
     />
     <LinkCard
         title="TAB"
         href="https://hangar.papermc.io/NEZNAMY/TAB"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Český plugin, světová špička. Kompletně upravuje Tablist, jména nad hlavou a Scoreboard."
     />
     <LinkCard
         title="Maintenance"
         href="https://hangar.papermc.io/kennytv/Maintenance"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Umožňuje zapnout režim údržby s vlastním MOTD, odpočtem a ikonou."
     />
     <LinkCard
         title="DiscordSRV"
         href="https://modrinth.com/plugin/discordsrv"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Propojí herní chat s Discord kanálem a umožňuje ovládat konzoli přes Discord."
     />
 </CardGrid>
@@ -140,27 +158,33 @@ Pluginy pro správu mapy, ochranu a stavění.
 
 <CardGrid>
     <LinkCard
+        title="FancyHolograms"
+        href="https://modrinth.com/plugin/fancyholograms"
+        target="_blank" rel="noopener noreferrer"
+        description="Moderní hologramy přes Display Entity (text, bloky, itemy). Velmi šetrný k výkonu."
+    />
+    <LinkCard
         title="DecentHolograms"
         href="https://modrinth.com/plugin/decentholograms"
-        target="_blank"
-        description="Tvorba vznášejících se textů (hologramů). Náhrada za zastaralé HolographicDisplays."
+        target="_blank" rel="noopener noreferrer"
+        description="Tvorba vznášejících se textů (hologramů). Osvědčená náhrada za zastaralé HolographicDisplays."
     />
     <LinkCard
         title="CrazyCrates"
         href="https://hangar.papermc.io/CrazyCrew/CrazyCrates"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Systém beden s odměnami (lootboxy) za klíče. Má mnoho animací."
     />
     <LinkCard
         title="AuraSkills"
         href="https://hangar.papermc.io/Archy/AuraSkills"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Moderní náhrada za McMMO. Přidává do hry skilly, levelování a staty. Má krásné GUI menu."
     />
     <LinkCard
         title="DeluxeMenus"
         href="https://hangar.papermc.io/HelpChat/DeluxeMenus"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Tvorba vlastních GUI menu (warp menu, kit menu, shop)."
     />
 </CardGrid>
@@ -169,51 +193,57 @@ Pluginy pro správu mapy, ochranu a stavění.
 
 <CardGrid>
     <LinkCard
-        title="NuVotifier"
-        href="https://github.com/NuVotifier/NuVotifier"
-        target="_blank"
-        description="Propojení serveru s hlasovacími stránkami (Minecraft-list.cz atd.)."
+        title="VotifierPlus"
+        href="https://www.spigotmc.org/resources/votifierplus.74577/"
+        target="_blank" rel="noopener noreferrer"
+        description="Moderní, aktivně udržovaný nástupce NuVotifieru s podporou Velocity pro propojení s hlasovacími weby."
     />
     <LinkCard
-        title="SuperbVote"
-        href="https://spigotmc.org/resources/superbvote.11626"
-        target="_blank"
-        description="Pokročilá správa odměn za hlasování. Spolupracuje s NuVotifierem."
+        title="VotingPlugin"
+        href="https://www.spigotmc.org/resources/votingplugin.15358/"
+        target="_blank" rel="noopener noreferrer"
+        description="Pravidelně aktualizovaná správa odměn za hlasování (náhrada za neudržovaný SuperbVote)."
     />
     <LinkCard
         title="ViaVersion"
         href="https://hangar.papermc.io/ViaVersion/ViaVersion"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Umožní připojení hráčů s novějším klientem na starší server."
     />
     <LinkCard
         title="ViaBackwards"
         href="https://hangar.papermc.io/ViaVersion/ViaBackwards"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Umožní připojení hráčů se starším klientem na novější server."
     />
     <LinkCard
         title="Squaremap"
         href="https://hangar.papermc.io/jmp/squaremap"
-        target="_blank"
-        description="Moderní a extrémně rychlá webová mapa. Šetrnější k výkonu serveru než Dynmap."
+        target="_blank" rel="noopener noreferrer"
+        description="Moderní a extrémně rychlá 2D webová mapa. Šetrnější k výkonu serveru než Dynmap."
+    />
+    <LinkCard
+        title="BlueMap"
+        href="https://modrinth.com/plugin/bluemap"
+        target="_blank" rel="noopener noreferrer"
+        description="Moderní 3D webová mapa využívající WebGL přímo v prohlížeči hráče."
     />
     <LinkCard
         title="Pl3xMap"
         href="https://hangar.papermc.io/granny/Pl3xMap"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Alternativa k Squaremap, moderní webová mapa s podporou 3D pohledu."
     />
     <LinkCard
         title="Multiverse-Core"
         href="https://hangar.papermc.io/Multiverse/Multiverse-Core"
-        target="_blank"
-        description="Umožňuje mít více světů na jednom serveru (např. Survival + těžební svět)."
+        target="_blank" rel="noopener noreferrer"
+        description="Umožňuje mít více světů na jednom serveru (např. Survival + těžební svět). Aktuální verze v5 má přepracované příkazy."
     />
     <LinkCard
         title="VoidGen"
         href="https://modrinth.com/plugin/voidgen"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
         description="Generátor prázdných světů (vhodné pro Skyblock, Lobby nebo Creative)."
     />
 </CardGrid>

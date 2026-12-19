@@ -4,113 +4,116 @@ description: Jak posílat příkazy z proxy na herní servery (např. pro VIP).
 ---
 
 
-import {Steps, FileTree} from '@astrojs/starlight/components';
+import {Steps, FileTree, Tabs, TabItem} from '@astrojs/starlight/components';
 
-Synchronizace příkazů je nezbytná funkce pro každou větší síť serverů. Hodí se zejména pro **obchody (Store)** nebo **hlasování**.
+Synchronizace příkazů je užitečná pro větší sítě serverů, když potřebuješ z proxy nebo jednoho serveru okamžitě vykonat příkaz na jiném herním serveru (např. při rozdávání odměn nebo globální správě).
 
-Představ si situaci: Hráč si koupí VIP na webu. Web pošle příkaz na Proxy (nebo na server, kde je hráč online), ale ty potřebuješ, aby se příkaz vykonal na Survivalu, i když je hráč zrovna na Lobby. Právě k tomu slouží plugin **CommandSync**.
+:::note[Potřebuješ vůbec synchronizaci příkazů?]
+Před instalací dalšího pluginu zvaž, zda to dnešní nástroje neřeší lépe nativně:
+* **Oprávnění a VIP ranky:** Nastav **LuckPerms** se sdílenou MySQL/MariaDB databází a `messaging-service: sql` (viz návod [Oprávnění](/pluginy/luckperms/)). Změny se propíšou na všechny servery automaticky.
+* **Webové obchody (Tebex, CraftingStore):** Většina obchodů má vlastní plugin, který dokáže posílat příkazy přímo na zvolený backend server (např. jen na Survival).
+:::
+
+## Moderní řešení: SyncCommands
+
+Starší plugin *CommandSync* je na moderních sítích s **Velocity 4.x** a **MC 26.x** zastaralý. V tomto návodu použijeme moderní alternativu **[SyncCommands](https://github.com/efekurbann/sync-commands)** (dostupná také na [SpigotMC](https://www.spigotmc.org/resources/synccommands-1-8-1-19-%E2%9C%A8-redis-socket-rabbitmq.102919/)), která podporuje **Velocity, BungeeCord i Paper/Spigot** přes **Redis**, **RabbitMQ** nebo **Socket** a umí navíc cílit celé skupiny serverů. *(Jako lehkou Redis alternativu lze použít také komunitní fork **ExecuteEverywhereReloaded**.)*
 
 ## Instalace a Nastavení
-
-V tomto návodu použijeme plugin [CommandSync](https://www.spigotmc.org/resources/commandsync.52093/), který funguje na bázi socketů (komunikace přes porty).
-
-:::caution[Důležité: Porty]
-Tento plugin vyžaduje **otevřené porty**. Pokud jsi na hostingu (např. Pterodactyl), musíš si k serverům přiřadit další porty (v sekci Network/Sítě) a ty následně použít v konfiguraci níže. **Nelze použít porty, které už využívá Minecraft (např. 25565)!**
-:::
 
 <Steps>
 
     1. **Stažení pluginu**
 
-        Stáhni plugin **CommandSync** a nahraj ho do složky `/plugins/` na **všechny servery**:
-        * Na Proxy (Velocity/BungeeCord)
+        Stáhni plugin **SyncCommands** a nahraj ho do složky `/plugins/` na **všechny servery**:
+        * Na Proxy (Velocity / BungeeCord)
         * Na všechny backend servery (Survival, Lobby, Skyblock...)
 
     2. **Příprava (Restart)**
 
         Všechny servery restartuj, aby se vygenerovaly konfigurační soubory.
 
-    3. **Nastavení Backend serverů (Příjemce)**
+    3. **Konfigurace (`config.yml`)**
 
-        Nejprve nastavíme herní servery, aby "poslouchaly" a čekaly na příkazy.
-        Otevři `plugins/CommandSync/config.yml` na **Survivalu** (nebo jiném herním serveru).
-
-        <FileTree>
-        - plugins/
-          - CommandSync/
-            - **config.yml**
-        </FileTree>
-
-        ```yaml
-        # --- Config na SURVIVALU ---
-
-        # Unikátní název tohoto serveru (budeš ho používat v configu proxy)
-        name: survival
-
-        # IP adresa tohoto serveru (zpravidla 0.0.0.0 nebo 127.0.0.1)
-        ip: 127.0.0.1
-
-        # Port, na kterém bude plugin naslouchat.
-        # MUSÍ to být volný port (např. o jedno číslo vyšší než herní port).
-        port: 8888
-
-        # Heslo pro ověření (musí být stejné všude)
-        password: "moje_tajne_heslo"
-        ```
-
-        *Tento krok opakuj pro všechny herní servery (Lobby atd.), jen jim dej jiné jméno a **jiný port** (např. 8889).*
-
-    4. **Nastavení Proxy serveru (Odesílatel)**
-
-        Nyní nastavíme Proxy, aby věděla, kam má příkazy posílat.
-        Otevři `plugins/CommandSync/config.yml` na **Proxy**.
+        Otevři `plugins/SyncCommands/config.yml` na proxy i na každém backend serveru a vyber stejný typ spojení (**Redis** je doporučený pro produkční sítě; **Socket** stačí, pokud nechceš provozovat Redis server).
 
         <FileTree>
         - plugins/
-          - CommandSync/
+          - SyncCommands/
             - **config.yml**
         </FileTree>
 
-        ```yaml
-        # --- Config na PROXY ---
+        <Tabs>
+            <TabItem label="⚡ Redis (Doporučeno)">
+                ```yaml
+                # Unikátní název tohoto serveru (na každém serveru jiný, např. proxy, lobby, survival-1)
+                server-name: "survival-1"
 
-        sync:
-        # Název serveru (musí se shodovat s 'name' v configu na backend serveru)
-        survival:
-        # IP adresa, kde běží Survival
-        ip: 127.0.0.1
-        # Port, který jsi nastavil v configu na Survivalu
-        port: 8888
-        # Heslo (shodné)
-        password: "moje_tajne_heslo"
+                # Typ komunikace
+                connection-type: "redis"
 
-        lobby:
-        ip: 127.0.0.1
-        port: 8889
-        password: "moje_tajne_heslo"
-        ```
+                # Skupiny serverů (umožňují poslat příkaz více serverům najednou)
+                groups:
+                  survival:
+                    - "survival-1"
+                    - "survival-2"
 
-    5. **Finále**
+                redis:
+                  host: "127.0.0.1"
+                  port: 6379
+                  password: "moje_redis_heslo"
+                  timeout: 5000
+                ```
+            </TabItem>
 
-        Restartuj znovu všechny servery. Pokud je vše správně, v konzoli uvidíš zprávu o úspěšném připojení (Connection
-        successful).
+            <TabItem label="🔌 Socket (Bez Redisu)">
+                :::caution[Důležité: Porty]
+                Při použití Socketů potřebuješ volný TCP port (např. přiřazený v panelu v sekci Network/Sítě). **Nelze použít port, který už využívá Minecraft (např. 25565)!**
+                :::
+
+                ```yaml
+                # Unikátní název tohoto serveru (na každém serveru jiný)
+                server-name: "survival-1"
+
+                # Typ komunikace
+                connection-type: "socket"
+
+                groups:
+                  survival:
+                    - "survival-1"
+                    - "survival-2"
+
+                socket:
+                  ip: "127.0.0.1"
+                  port: 8080
+                  secure: true
+                  password: "moje_tajne_heslo"
+                ```
+            </TabItem>
+        </Tabs>
+
+    4. **Finále**
+
+        Restartuj znovu všechny servery a zkontroluj v konzoli, že se plugin připojil bez chyb.
 
 </Steps>
 
 ## Jak to použít?
 
-Nyní můžeš posílat příkazy z Proxy na konkrétní servery.
+Nyní můžeš posílat příkazy na konkrétní server nebo celou skupinu serverů:
 
-**Příkaz:**
-`/sync console <název_serveru> <příkaz>`
+* **Konkrétní server:** `/sync <název_serveru> <příkaz>`
+* **Skupina serverů:** `/sync <název_skupiny> <příkaz>`
 
 **Příklad:**
-Chceš dát hráči `Pepa` dia meč na serveru `survival`, ale příkaz píšeš do konzole Proxy:
+Chceš dát hráči `Pepa` diamantový meč na serveru `survival-1`, nebo poslat oznámení celé skupině `survival`:
 
 ```bash
-/sync console survival give Pepa diamond_sword 1
+/sync survival-1 give Pepa diamond_sword 1
+/sync survival broadcast Restart za 5 minut!
 ```
 
+*Tip:* Zadáním `/sync survival-1` bez příkazu zapneš režim Auto-Sync, kdy se následující příkazy automaticky posílají na vybraný server.
+
 :::tip[Využití pro Webstore]
-Pokud používáš CraftingStore nebo Tebex, nastavíš příkaz tak, aby se odeslal na Proxy. Plugin ho pak automaticky přepošle na správný server.
+Pokud používáš CraftingStore nebo Tebex a nechceš využívat jejich přímé napojení na jednotlivé backend servery, můžeš odesílat příkazy přes proxy pomocí `/sync`.
 :::

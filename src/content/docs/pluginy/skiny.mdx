@@ -15,9 +15,9 @@ Tento problém naštěstí řeší pluginy, které skiny stahují "bokem" přím
 Toto je absolutní standard. Plugin funguje spolehlivě, podporuje URL skiny a má obrovskou komunitu.
 
 <CardGrid>
-    <LinkCard title="SkinsRestorer" href="https://hangar.papermc.io/SRTeam/SkinsRestorer" target="_blank"
+    <LinkCard title="SkinsRestorer" href="https://hangar.papermc.io/SRTeam/SkinsRestorer" target="_blank" rel="noopener noreferrer"
               description="Stáhnout z Hangaru (Doporučeno)" icon="rocket"/>
-    <LinkCard title="SkinsRestorer" href="https://www.spigotmc.org/resources/skinsrestorer.2124/" target="_blank"
+    <LinkCard title="SkinsRestorer" href="https://www.spigotmc.org/resources/skinsrestorer.2124/" target="_blank" rel="noopener noreferrer"
               description="Stáhnout ze Spigotu" icon="external"/>
 </CardGrid>
 
@@ -27,16 +27,16 @@ Kam plugin nahrát? To záleží na tom, jaký máš typ serveru.
 
 <Tabs>
     <TabItem label="🚀 Velocity / Bungee (Síť)">
-        Pokud máš síť serverů (Proxy + Lobby + Survival), instalace je nejjednodušší.
+        Pokud máš síť serverů (Proxy + Lobby + Survival), v aktuálním **SkinsRestorer v15+** je **vyžadováno** mít plugin nainstalovaný na proxy **i na všech backend serverech**.
 
         <Steps>
             1. Stáhni **SkinsRestorer**.
-            2. Nahraj ho do složky `plugins` **pouze na Proxy serveru** (Velocity nebo BungeeCord).
-            3. Na herní servery (Survival, Lobby) ho **nenahrávej**.
-            4. Restartuj proxy.
+            2. Nahraj ho do složky `plugins` na **Proxy serveru** (Velocity nebo BungeeCord) **a zároveň na všechny herní servery** (Paper, Purpur, Leaf).
+            3. Backend servery se automaticky přepnou do režimu Proxy Mode (`server.proxyMode.detection: AUTO`).
+            4. Restartuj celou síť (proxy i herní servery).
         </Steps>
 
-        *Výhoda: Skin hráče se načte hned při připojení a zůstane stejný na všech serverech.*
+        *Výhoda: Díky pluginu na backend serverech se skin obnoví okamžitě bez nutnosti odpojení a fungují i GUI menu (`/skins`).*
     </TabItem>
 
     <TabItem label="📜 Paper / Spigot (Jeden server)">
@@ -61,8 +61,11 @@ Po instalaci mohou hráči používat tyto příkazy:
 
 ### Konfigurace (Databáze)
 
-Ve výchozím stavu ukládá SkinsRestorer data do lokálních souborů. Pokud máš obrovský server, doporučujeme použít MySQL.
-Otevři `plugins/SkinsRestorer/config.yml`:
+V **SkinsRestorer v15+** již **není nutné** nastavovat MySQL/PostgreSQL pro běžnou synchronizaci skinů v síti – proxy ukládá data sama a předává skiny na backend servery automaticky.
+
+Sdílenou MySQL databázi nastav pouze tehdy, pokud používáš jiné backend pluginy, které přímo volají **SkinsRestorer Java API** (v takovém případě na backendech zapni také `server.proxyMode.api: true`).
+
+Otevři `plugins/skinsrestorer/config.yml` (na Velocity) nebo `plugins/SkinsRestorer/config.yml` (na Paperu):
 
 <FileTree>
 - plugins/
@@ -71,16 +74,22 @@ Otevři `plugins/SkinsRestorer/config.yml`:
 </FileTree>
 
 ```yaml
-# Příklad nastavení MySQL
-MySQL:
-  Enabled: true
-  Host: localhost
-  Port: 3306
-  Database: minecraft
-  User: root
-  Password: mojeheslo
-
+# Příklad nastavení MySQL v SkinsRestorer v15+
+database:
+  type: MYSQL
+  host: "127.0.0.1"
+  port: 3306
+  database: "skinsrestorer"
+  username: "skinsrestorer"
+  password: "mojeheslo"
+  maxPoolSize: 10
+  tablePrefix: "sr_"
+  connectionOptions: "sslMode=trust&serverTimezone=UTC"
 ```
+
+:::caution[Bezpečnost připojení k databázi]
+Volba `sslMode=trust` přeskakuje ověření TLS certifikátu databáze – pro lokální připojení (`127.0.0.1`) je to běžné, ale pokud se připojuješ ke vzdálené databázi přes síť, použij `sslMode=verify-full` (případně `verify-ca`) s platným TLS certifikátem.
+:::
 
 ---
 

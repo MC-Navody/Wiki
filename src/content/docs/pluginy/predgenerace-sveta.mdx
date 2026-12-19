@@ -17,9 +17,9 @@ Předgenerování světa je jedním z **nejdůležitějších kroků** při zakl
 Budeme potřebovat plugin **Chunky**. Doporučujeme stáhnout i doplněk **ChunkyBorder** pro snadnou správu hranic světa.
 
 <CardGrid>
-    <LinkCard title="Chunky" href="https://hangar.papermc.io/pop4959/Chunky" target="_blank"
+    <LinkCard title="Chunky" href="https://hangar.papermc.io/pop4959/Chunky" target="_blank" rel="noopener noreferrer"
               description="Hlavní plugin pro generování světa." icon="rocket"/>
-    <LinkCard title="ChunkyBorder" href="https://modrinth.com/plugin/chunkyborder" target="_blank"
+    <LinkCard title="ChunkyBorder" href="https://modrinth.com/plugin/chunkyborder" target="_blank" rel="noopener noreferrer"
               description="Doplněk pro nastavení neviditelné zdi (hranice)." icon="puzzle"/>
 </CardGrid>
 
@@ -87,7 +87,7 @@ Samotné předgenerování nestačí. Musíš hráčům zabránit, aby chodili z
         *(Číslo musí odpovídat rádiusu, který jsi použil v kroku 3)*.
     </TabItem>
 
-    <TabItem label="minecraft Vanilla Border">
+    <TabItem label="🗺️ Vanilla Border">
         Pokud nechceš další plugin, můžeš použít příkaz přímo ze hry.
         **Pozor:** Vanilla command bere jako parametr **průměr (šířku)**, nikoliv rádius! Musíš tedy zadat dvojnásobek.
 
@@ -104,20 +104,21 @@ Samotné předgenerování nestačí. Musíš hráčům zabránit, aby chodili z
 
 Nezapomeň, že server má 3 světy. Nether a End je potřeba také omezit a vygenerovat.
 
-### Nether (`world_nether`)
+### Nether (`minecraft:the_nether`)
 V Minecraftu je 1 blok v Netheru = 8 bloků v Overworldu.
 * Pokud máš Overworld Radius **5000**, Nether by matematicky měl mít **625**.
 * Z herního hlediska je to ale málo. Doporučujeme nastavit Nether Radius na **3000 - 4000**.
 
 ```bash
-chunky world world_nether
+chunky world minecraft:the_nether
 chunky center 0 0
 chunky radius 4000
 chunky start
-
 ```
 
-### End (`world_the_end`)
+*(Na starších serverech před Paper 26.1 nebo na Spigotu se používal název `world_nether`.)*
+
+### End (`minecraft:the_end`)
 
 End se generuje jako "kruh" s ostrovy.
 
@@ -126,18 +127,19 @@ End se generuje jako "kruh" s ostrovy.
 * Doporučený Radius: **5000 - 7500** (aby hráči našli Elytry).
 
 ```bash
-chunky world world_the_end
+chunky world minecraft:the_end
 chunky center 0 0
 chunky radius 6000
 chunky start
-
 ```
+
+*(Na starších serverech před Paper 26.1 nebo na Spigotu se používal název `world_the_end`.)*
 
 ---
 
 ## Jak velký disk potřebuji?
 
-Verze 1.18+ (včetně nejnovější 26.3) mají vyšší svět (od -64 do 320), takže zabírají více místa než staré verze.
+Verze 1.18+ (včetně nejnovější 26.4.1) mají vyšší svět (od -64 do 320), takže zabírají více místa než staré verze.
 
 | Rádius | Šířka mapy (Bloky) | Přibližná velikost (Overworld) | Vhodné pro |
 | --- | --- | --- | --- |
@@ -146,6 +148,6 @@ Verze 1.18+ (včetně nejnovější 26.3) mají vyšší svět (od -64 do 320), 
 | **10 000** | 20 000 x 20 000 | ~ 17 GB | Větší servery (dlouhodobé) |
 | **20 000** | 40 000 x 40 000 | ~ 68 GB | Obří projekty (vyžaduje velký disk!) |
 
-:::tip[Squaremap / Dynmap]
-Pokud plánuješ webovou mapu, připočítej si k těmto hodnotám dalších **10-30 GB** místa pro vyrenderované dlaždice (v závislosti na kvalitě).
+:::tip[Squaremap / BlueMap / Dynmap]
+Pokud plánuješ webovou mapu, připočítej si k těmto hodnotám dalších **10-30 GB** místa pro vyrenderované dlaždice (v závislosti na kvalitě a typu mapy).
 :::

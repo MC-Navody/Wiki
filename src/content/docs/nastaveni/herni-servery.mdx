@@ -14,9 +14,9 @@ Proč tomu tak je? Jednoduše: **Vanilla nepodporuje pluginy.** Bez pluginů si 
 
 CraftBukkit je zde již od nepaměti a za tu dobu z něj vzniklo mnoho dalších modifikací (forků). Zde je zjednodušený rodokmen nejpoužívanějších softwarů:
 
-`CraftBukkit` -> `Spigot` -> `Paper` -> `Pufferfish` -> `Purpur` / `Leaf`
+`CraftBukkit` -> `Spigot` -> `Paper` -> `Purpur` / `Leaf`
 
-Každý další "potomek" v této řadě obsahuje vše, co měl jeho předchůdce, ale přidává opravy chyb, lepší výkon a nové funkce.
+Každý další "potomek" v této řadě obsahuje vše, co měl jeho předchůdce, ale přidává opravy chyb, lepší výkon a nové funkce. Od verze Minecraftu **26.1** se navíc Paper od Spigotu plně oddělil (hard-fork) a vyvíjí se nezávisle.
 
 :::caution[Varování]
 Silně nedoporučujeme používat různé "no-name" placené forky z pochybných stránek nebo BuiltByBit. Často obsahují zadní vrátka (backdoory), kradený kód nebo jsou nestabilní. Drž se ověřených projektů níže.
@@ -31,10 +31,11 @@ Jaký z nich si tedy vybrat? Zde je rozdělení podle účelu.
 * **CraftBukkit:** Extrémně náročný na výkon, dnes již nepoužitelný.
 * **Spigot:** Ačkoliv byl léta standardem, dnes už nestačí. Chybí mu kritické optimalizace a opravy exploitů, které má Paper.
 
-### 🕊️ Ukončené (Pro starší verze)
+### 🕊️ Ukončené a neaktivní (Pro starší verze)
 
-Tyto projekty již nejsou vyvíjeny, ale pro specifické starší verze Minecraftu jsou stále nejlepší volbou.
+Tyto projekty již nejsou aktivně vyvíjeny, ale pro specifické starší verze Minecraftu mohou být stále dobrou volbou.
 
+* **Pufferfish:** Dříve populární výkonnostní fork Paperu pro verze **1.18 – 1.21.x**. Aktivní vývoj hlavní větve se zastavil a verzi 26.x již nepodporuje; jeho optimalizace dnes přebírá **Leaf** a samotný Paper.
 * **Tuinity:** Byl to fork zaměřený na optimalizaci pro verzi **1.16.5**. Jeho funkce byly později včleněny přímo do Paperu.
 * **Airplane:** Předchůdce Pufferfishe, zaměřený na verzi **1.17**.
 
@@ -43,31 +44,28 @@ Tyto projekty již nejsou vyvíjeny, ale pro specifické starší verze Minecraf
 <CardGrid>
     <LinkCard title="Paper"
               description="Zlatý standard. Opravuje bugy, exploity a výrazně zvyšuje výkon oproti Spigotu."
-              href="https://papermc.io/downloads" target="_blank"/>
-    <LinkCard title="Pufferfish"
-              description="Fork Paperu zaměřený na maximální výkon. Ideální pro velké Survival/SMP servery."
-              href="https://pufferfish.host/downloads" target="_blank"/>
+              href="https://papermc.io/downloads" target="_blank" rel="noopener noreferrer"/>
     <LinkCard title="Purpur"
-              description="Fork Pufferfish. Přidává stovky herních nastavení a možností konfigurace (gameplay)."
-              href="https://purpurmc.org/downloads" target="_blank"/>
+              description="Fork Paperu (dříve Pufferfish). Přidává stovky herních nastavení a možností konfigurace (gameplay)."
+              href="https://purpurmc.org/downloads" target="_blank" rel="noopener noreferrer"/>
     <LinkCard title="Leaf"
-              description="Pokročilý fork (z Gale/Pufferfish) zaměřený na opravu chyb a další optimalizaci."
-              href="https://www.leafmc.one/download" target="_blank"/>
+              description="Výkonnostní fork (nástupce Pufferfish/Gale) zaměřený na maximální optimalizaci pro 1.21+ i 26.x."
+              href="https://www.leafmc.one/download" target="_blank" rel="noopener noreferrer"/>
+    <LinkCard title="Folia"
+              description="Multithreadovaný fork Paperu pro obří servery (500+ hráčů). Vyžaduje speciálně upravené pluginy."
+              href="https://papermc.io/downloads/folia" target="_blank" rel="noopener noreferrer"/>
 </CardGrid>
 
 ## Detailní popis
 
 ### Paper (Základ)
-Paper je bezesporu nejdůležitější software současnosti. Má dostupné verze od 1.8.8 až po nejnovější. Zaměřuje se na zlepšení hry ve všech ohledech – optimalizace, oprava duplikačních glitchů a oprava vanillových chyb. Paper je **naprostý základ** a měl by ho používat každý, kdo chce stabilní server.
-
-### Pufferfish (Výkon)
-Pufferfish je fork Paperu, který se zaměřuje na "agresivní" optimalizaci. Mění způsob, jakým server nakládá s entitami a načítáním chunků, což vede k výrazně vyššímu výkonu. Pokud máš survival server a bojuješ s lagy, Pufferfish je logický krok vpřed. (Pufferfish je duchovním nástupcem projektu Airplane).
+Paper je bezesporu nejdůležitější software současnosti. Má dostupné verze od 1.8.8 až po nejnovější **26.4.1**. Od verze **26.1** jde o nezávislý hard-fork od Spigotu – sjednotil mimo jiné strukturu složek světů s vanillou (`world/dimensions/minecraft/...`). Zaměřuje se na zlepšení hry ve všech ohledech – optimalizace, oprava duplikačních glitchů a oprava vanillových chyb. Paper je **naprostý základ** a měl by ho používat každý, kdo chce stabilní server.
 
 ### Purpur (Funkce + Výkon)
-Purpur je postaven na Pufferfish (takže má jeho výkon), ale navíc přidává obrovské množství herních nastavení. Chceš, aby hráči mohli jezdit na mobech? Chceš změnit dosah vesničanů? Povolit Silk Touch na spawner? Purpur to umí. Je to nejoblíbenější volba pro moderní servery typu Survival či Skyblock.
+Purpur dnes navazuje přímo na Paper (dříve vycházel z Pufferfish) a přidává obrovské množství herních nastavení. Chceš, aby hráči mohli jezdit na mobech? Chceš změnit dosah vesničanů? Povolit Silk Touch na spawner? Purpur to umí. Je to nejoblíbenější volba pro moderní servery typu Survival či Skyblock.
 
-### Leaf (Moderní alternativa)
-Leaf je novější projekt (často vycházející z Gale, což je fork Pufferfish). Zaměřuje se na opravu věcí, které Paper/Pufferfish ještě nevyřešili, a přidává další optimalizace výkonu a sítě. Je to skvělá volba pro moderní verze (1.21+ i 26.x).
+### Leaf (Maximální výkon)
+Leaf je moderní projekt vycházející z Gale/Paper, který fakticky nahradil neaktivní Pufferfish. Zaměřuje se na opravu věcí, které Paper ještě nevyřešil, a přidává agresivní optimalizace výkonu a sítě. Je to skvělá volba pro moderní verze (1.21+ i 26.x včetně 26.4.1).
 
 ### Folia (Specialita)
 Folia je projekt od týmu PaperMC pro **extrémně velké servery**.
@@ -81,8 +79,8 @@ Zde je naše doporučení podle verze Minecraftu:
 
 | Verze MC | Doporučený Software | Poznámka |
 | :--- | :--- | :--- |
-| **26.x (včetně 26.3)** | **Purpur**, **Pufferfish** nebo **Leaf** | Nejnovější verze, maximální výkon a podpora nových prvků. |
-| **1.21.x** | **Purpur**, **Pufferfish** nebo **Leaf** | Pro maximální výkon a možnosti. |
+| **26.x (včetně 26.4.1)** | **Paper**, **Purpur** nebo **Leaf** | Nejnovější verze (vyžaduje Java 25), maximální výkon a podpora nových prvků. |
+| **1.21.x** | **Purpur**, **Leaf** nebo **Pufferfish** | Předchozí generace (Java 21). |
 | **1.20.x** | **Purpur** nebo **Pufferfish** | Stabilní a výkonné. |
 | **1.19.x** | **Purpur** nebo **Pufferfish** | |
 | **1.18.x** | **Purpur** nebo **Pufferfish** | |
@@ -96,7 +94,7 @@ Instalace je velice jednoduchá:
 
 <Steps>
     1. Ověř si, že máš správnou verzi Javy.
-        * Pro MC 26.x (včetně 26.3): **Java 25**
+        * Pro MC 26.x (včetně 26.4.1): **Java 25**
         * Pro MC 1.20.5 - 1.21.x: **Java 21**
         * Pro MC 1.18 - 1.20.4: **Java 17**
         * Pro starší verze (1.16/1.17): **Java 16/17** (podle konkrétního buildu)

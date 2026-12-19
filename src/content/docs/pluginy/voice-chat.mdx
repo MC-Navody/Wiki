@@ -7,7 +7,7 @@ description: Jak zprovoznit hlasovou komunikaci přímo ve hře (Proximity Chat)
 import {LinkCard, Steps, FileTree} from '@astrojs/starlight/components';
 
 Chceš, aby na sebe hráči mohli mluvit přímo ve hře, když stojí blízko sebe? Plugin **Simple Voice Chat** to umožňuje.
-Funguje to tak, že server má nainstalovaný **plugin** a hráči mají nainstalovaný **mód** (Fabric/Forge).
+Funguje to tak, že server má nainstalovaný **plugin** a hráči mají nainstalovaný **mód** (Fabric / NeoForge / Forge).
 
 :::caution[Důležité: Porty]
 Voice chat komunikuje přes protokol **UDP** (narozdíl od Minecraftu, který jede přes TCP).
@@ -18,8 +18,8 @@ Musíš mít od hostingu přidělený **další port**, který v konfiguraci nas
 
 <Steps>
 
-    1. Stáhni plugin **Simple Voice Chat** (verze pro Bukkit/Spigot/Paper).
-        <LinkCard title="Stáhnout Plugin" href="https://modrinth.com/plugin/simple-voice-chat/versions" target="_blank"/>
+    1. Stáhni plugin **Simple Voice Chat** (verze pro Paper/Folia/Spigot – podporuje i MC 26.4.1).
+        <LinkCard title="Stáhnout Plugin" href="https://modrinth.com/plugin/simple-voice-chat/versions" target="_blank" rel="noopener noreferrer"/>
 
     2. Nahraj ho do složky `plugins` a **restartuj server**.
 
@@ -45,7 +45,7 @@ Aby to fungovalo, hráči si musí nainstalovat mód do svého počítače.
 
 <Steps>
 
-    1. Nainstaluj si **[Fabric Loader](https://fabricmc.net/use/installer/)** (nebo Forge) pro svou verzi Minecraftu.
+    1. Nainstaluj si **[Fabric Loader](https://fabricmc.net/use/installer/)**, **[NeoForge](https://neoforged.net/)** nebo Forge pro svou verzi Minecraftu (včetně 26.4.1).
 
     2. Stáhni **[Fabric API](https://modrinth.com/mod/fabric-api)** (pokud používáš Fabric).
 

@@ -16,7 +16,7 @@ V tabulce níže najdeš doporučenou verzi Javy pro tvou verzi Minecraftu.
 
 | Verze Minecraftu | Vyžadovaná Java | Poznámka |
 | :--- | :--- | :--- |
-| **26.x (včetně 26.3)** | **Java 25** | Nutnost. Od Minecraft verze 26 vyžaduje hra i server minimálně Javu 25. |
+| **26.x (včetně 26.4.1)** | **Java 25** | Nutnost. Od Minecraft verze 26.1 vyžaduje hra i server minimálně Javu 25 (OpenJDK 25). |
 | **1.21.x** | **Java 21** | Nutnost. Na starší Javě server nepoběží. |
 | **1.20.5 - 1.20.6** | **Java 21** | Změna přišla v průběhu verze 1.20. |
 | **1.18 - 1.20.4** | **Java 17** | Zlatý standard pro starší verze. |
@@ -35,12 +35,12 @@ Proxy servery (Velocity, BungeeCord) mají také své požadavky. Protože propo
 
 <Tabs>
     <TabItem label="Velocity (Doporučeno)">
-        Moderní verze Velocity vyžadují **Javu 21** nebo novější (pro servery s verzí 26.x doporučujeme rovnou **Javu 25**).
-        Jelikož Velocity jen přeposílá pakety, novější Java jí pomáhá v rychlosti a bezpečnosti.
+        Moderní verze **Velocity 4.x** vyžadují **Javu 25** (na starší Javě se nespustí s chybou `UnsupportedClassVersionError`).
+        Starší řada Velocity 3.x fungovala na Javě 17/21. Jelikož Velocity přeposílá pakety, novější Java jí pomáhá v rychlosti a bezpečnosti.
     </TabItem>
     <TabItem label="BungeeCord">
-        BungeeCord běží na **Javě 8** a novější (podle backend serverů, pro 26.x vyžaduje **Javu 25**).
-        Doporučujeme však používat alespoň **Javu 17** nebo **21/25** pro lepší správu paměti (Garbage Collection).
+        Aktuální buildy BungeeCordu vyžadují minimálně **Javu 21** (pro sítě s MC 26.x doporučujeme rovnou **Javu 25**).
+        Staré buildy běžely na Javě 8/17, ale již nepodporují nejnovější verze Minecraftu.
     </TabItem>
 </Tabs>
 
@@ -60,17 +60,20 @@ Pokud víš, co děláš, můžeš toto omezení obejít přidáním flagu do st
 Používání výrazně novější Javy na starých verzích (např. Java 21 na verzi 1.8) může rozbít některé staré pluginy, které používají odebrané knihovny z Javy. Vždy to nejprve otestuj.
 :::
 
-Kde stáhnout Javu?
+## Kde stáhnout Javu?
 Doporučujeme používat oficiální distribuce jako Adoptium Temurin nebo Amazon Corretto, které jsou stabilní, open-source a ověřené komunitou.
 
 <CardGrid>
-    <LinkCard title="Stáhnout Java 25"
-              href="https://adoptium.net/temurin/releases/?version=25" target="_blank"
+    <LinkCard title="Stáhnout Java 25 (Adoptium Temurin)"
+              href="https://adoptium.net/temurin/releases/?version=25" target="_blank" rel="noopener noreferrer"
               icon="external"/>
-    <LinkCard title="Stáhnout Java 21"
-              href="https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html" target="_blank"
+    <LinkCard title="Stáhnout Java 25 (Amazon Corretto)"
+              href="https://github.com/corretto/corretto-25/releases" target="_blank" rel="noopener noreferrer"
               icon="external"/>
-    <LinkCard title="Stáhnout Java 17"
-              href="https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html" target="_blank"
+    <LinkCard title="Stáhnout Java 21 (Amazon Corretto)"
+              href="https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html" target="_blank" rel="noopener noreferrer"
+              icon="external"/>
+    <LinkCard title="Stáhnout Java 17 (Amazon Corretto)"
+              href="https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/downloads-list.html" target="_blank" rel="noopener noreferrer"
               icon="external"/>
 </CardGrid>

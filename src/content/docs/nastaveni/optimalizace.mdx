@@ -6,7 +6,7 @@ description: Průvodce optimalizací serveru Minecraft pro maximální výkon.
 
 import {CardGrid, LinkCard, Steps, FileTree} from '@astrojs/starlight/components';
 
-Tento průvodce je určen primárně pro verzi **26.x (včetně 26.3)**, ale většina informací platí i pro starší verze (1.21 a 1.18+).
+Tento průvodce je určen primárně pro verzi **26.x (včetně 26.4.1)**, ale většina informací platí i pro starší verze (1.21 a 1.18+).
 
 :::note[Zlaté pravidlo]
 Nikdy nebude existovat jeden univerzální návod, který přinese perfektní výsledky pro všechny. Každý server má jiné potřeby (Survival vs. Skyblock) a jiný hardware. Ladění možností pro tvůj konkrétní server je klíčem.
@@ -18,14 +18,16 @@ Volba serverového software (JAR) má **největší vliv** na výkon.
 
 <CardGrid>
     <LinkCard title="Paper" description="Zlatý standard. Zaměřený na výkon a opravy herních mechanik."
-              href="https://papermc.io/downloads" target="_blank"/>
-    <LinkCard title="Pufferfish" description="Fork Paperu s agresivní optimalizací. Skvělý pro větší servery."
-              href="https://pufferfish.host/downloads" target="_blank"/>
-    <LinkCard title="Purpur" description="Fork Pufferfish s důrazem na herní možnosti a konfigurovatelnost."
-              href="https://purpurmc.org/downloads" target="_blank"/>
-    <LinkCard title="Leaf" description="Novější fork zaměřený na opravy a další optimalizace."
-              href="https://www.leafmc.one/download" target="_blank"/>
+              href="https://papermc.io/downloads" target="_blank" rel="noopener noreferrer"/>
+    <LinkCard title="Purpur" description="Fork Paperu s důrazem na herní možnosti a konfigurovatelnost."
+              href="https://purpurmc.org/downloads" target="_blank" rel="noopener noreferrer"/>
+    <LinkCard title="Leaf" description="Výkonnostní fork (nástupce Pufferfish/Gale) zaměřený na opravy a další optimalizace."
+              href="https://www.leafmc.one/download" target="_blank" rel="noopener noreferrer"/>
+    <LinkCard title="Folia" description="Multithreadovaný fork Paperu pro obří servery (500+ hráčů). Vyžaduje speciální pluginy."
+              href="https://papermc.io/downloads/folia" target="_blank" rel="noopener noreferrer"/>
 </CardGrid>
+
+*Poznámka: Pufferfish již není pro verze 26.x aktivně aktualizován – pro maximální výkon dnes doporučujeme **Leaf** nebo **Purpur**.*
 
 :::danger[Čemu se vyhnout?]
 * **Vanilla / CraftBukkit / Spigot:** Zastaralé a neefektivní.
@@ -37,7 +39,7 @@ Volba serverového software (JAR) má **největší vliv** na výkon.
 
 Generace nového světa (1.18+) je extrémně náročná na procesor. Pokud hráč běží do neprozkoumaného území, server se začne sekat.
 
-**Řešení:** Předgeneruj mapu pomocí pluginu **Chunky**.
+**Řešení:** Předgeneruj mapu pomocí pluginu **Chunky** (podrobný návod najdeš v sekci [Předgenerace světa](/pluginy/predgenerace-sveta/)).
 <Steps>
     1.  Nainstaluj [Chunky](https://hangar.papermc.io/pop4959/Chunky).
     2.  Nastav hranice světa (WorldBorder).
@@ -64,9 +66,10 @@ Zde jsou nejdůležitější nastavení, která mají největší dopad na výko
 * **`view-distance`** (Doporučeno: **7-10**)
 * Jak daleko hráči vidí. Tuto hodnotu nastav vyšší než `simulation-distance`. Paper umí posílat chunky, aniž by je zatěžoval (tickoval).
 * **`network-compression-threshold`** (Doporučeno: **256**)
-* Velikost paketu pro kompresi. Pro veřejné servery nech 256. Pokud máš BungeeCord na stejném stroji, zvaž -1 (vypnuto).
+* Velikost paketu pro kompresi. Pro veřejné servery nech 256. Pokud máš **Velocity** nebo **BungeeCord** na stejném stroji, zvaž -1 (vypnuto).
 
 ### spigot.yml
+*(Od Paper 26.1+, kdy se Paper oddělil od Spigotu, preferuj nativní nastavení v `config/paper-world-defaults.yml` a `config/paper-global.yml`, kdykoliv existuje.)*
 
 <FileTree>
 - **spigot.yml**
@@ -84,10 +87,11 @@ misc: 8
 tick-inactive-villagers: false # Pozor: Může rozbít farmy na železo.
 ignore-spectators: true
 ```
-* **`merge-radius`** (Doporučeno: `item: 3.5`, `exp: 4.0`)\n* Spojuje itemy na zemi do jednoho stacku. Méně entit = menší lagy.
+* **`merge-radius`** (Doporučeno: `item: 3.5`, `exp: 4.0`)
+  * Spojuje itemy na zemi do jednoho stacku. Méně entit = menší lagy.
 
 ### config/paper-world-defaults.yml
-*(Dříve paper.yml)*
+*(Dříve `paper.yml`. Globální výchozí hodnoty pro všechny světy – od Paper 26.1+ se nastavení pro konkrétní dimenzi nachází v `world/dimensions/minecraft/<dimenze>/paper-world.yml`, např. `world/dimensions/minecraft/the_nether/paper-world.yml`.)*
 
 <FileTree>
 - config/
@@ -96,12 +100,12 @@ ignore-spectators: true
 
 * **`max-entity-collisions`** (Doporučeno: **2**)
 * Kolik entit se může "strkat" najednou. Hodnota 2 stačí pro většinu farem a zabrání lagům při přemnožení mobů na jednom bloku.
-* **`despawn-ranges`** (Soft / Hard)
-* **Monster:** 32 / 96
+* **`entities.spawning.despawn-ranges`** (Soft / Hard)
+* **Monster:** 32 / 96 (při nižší `simulation-distance` lze hard snížit i na 56–64)
 * Mobové dále než Hard limit zmizí okamžitě. Hard limit by měl být mírně větší než `simulation-distance * 16`.
 * **`per-player-mob-spawns`** (Doporučeno: **true**)
 * Zajišťuje spravedlivé rozdělení mobů. Zabrání tomu, aby jeden hráč u mob farmy vyčerpal celý limit serveru.
-* **`redstone-implementation`** (Doporučeno: **ALTERNATE_CURRENT**)
+* **`misc.redstone-implementation`** (Doporučeno: **ALTERNATE_CURRENT**)
 * Mnohem efektivnější algoritmus pro redstone. Snižuje lagy z velkých obvodů až o 80 %.
 * **`optimize-explosions`** (Doporučeno: **true**)
 * Rychlejší výpočet TNT.
@@ -122,12 +126,12 @@ ignore-spectators: true
 
 ## 4. Java Flagy (Startovací argumenty)
 
-**⚠️ Důležité:** Minecraft 26.x (včetně 26.3) vyžaduje **Java 25** (pro Minecraft 1.21 byla vyžadována Java 21).
+**⚠️ Důležité:** Minecraft 26.x (včetně 26.4.1) vyžaduje **Java 25** (pro Minecraft 1.20.5 – 1.21.x byla vyžadována Java 21).
 
-Nepoužívej výchozí parametry. Používej **Aikar's Flags**, které jsou průmyslovým standardem pro optimalizaci Garbage Collectoru (G1GC).
+Nepoužívej výchozí parametry. Pro běžné servery do 12 GB RAM používej **Aikar's Flags** (G1GC); pro větší servery (12–16+ GB RAM s dostatkem CPU jader) můžeš na Javě 25 vyzkoušet nativní generační **ZGC**.
 
 <LinkCard title="Generátor Flagů" description="Vygeneruj si správné argumenty pro svůj hardware."
-          href="https://flags.sh/" target="_blank" icon="rocket"/>
+          href="https://flags.sh/" target="_blank" rel="noopener noreferrer" icon="rocket"/>
 
 Podrobnější návod najdeš v sekci [Java Flagy](/nastaveni/java-flagy/).
 
@@ -140,7 +144,7 @@ Nehádej, co způsobuje lagy. Změř to.
         * Pod **50ms** = ✅ OK (20 TPS)
         * Nad **50ms** = ⚠️ Lagy (TPS klesá)
     2.  **Spark**
-        * [Spark](https://spark.lucko.me/download) je nejlepší nástroj na analýzu. Je součástí Paperu.
+        * [Spark](https://spark.lucko.me/download) je nejlepší nástroj na analýzu. Na **Paperu (1.21+ / 26.x)**, Purpuru i Leafu je **přímo vestavěný**, takže ho není potřeba zvlášť instalovat.
         * Napiš `/spark profiler start`, nech běžet cca 5 minut při lagách a pak `/spark profiler stop`. Dostaneš odkaz, kde přesně uvidíš, který plugin nebo entita "žere" výkon.
 </Steps>
 ## 6. Mýty a nebezpečné "optimalizace"

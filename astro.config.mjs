@@ -2,12 +2,53 @@ import {defineConfig} from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightDocSearch from '@astrojs/starlight-docsearch';
 import starlightLinksValidator from 'starlight-links-validator';
-import mermaid from 'astro-mermaid';
+import rehypeMermaid from 'rehype-mermaid';
 import { unified } from '@astrojs/markdown-remark';
+import cspInlineHashes from './src/integrations/csp-inline-hashes.mjs';
 
 export default defineConfig({
     markdown: {
-        processor: unified(),
+        syntaxHighlight: false,
+        processor: unified({
+            rehypePlugins: [
+                [
+                    rehypeMermaid,
+                    {
+                        strategy: 'img-svg',
+                        dark: true,
+                        mermaidConfig: {
+                            theme: 'forest',
+                        },
+                    },
+                ],
+            ],
+        }),
+    },
+
+    security: {
+        csp: {
+            directives: [
+                "default-src 'self'",
+                "base-uri 'self'",
+                "object-src 'none'",
+                "form-action 'self'",
+                "img-src 'self' data:",
+                "font-src 'self'",
+                "connect-src 'self' https://*.algolia.net https://*.algolianet.com https://cloudflareinsights.com",
+            ],
+            scriptDirective: {
+                resources: [
+                    "'self'",
+                    'https://static.cloudflareinsights.com',
+                ],
+            },
+            styleDirective: {
+                resources: [
+                    { resource: "'self'", kind: 'element' },
+                    { resource: "'unsafe-inline'", kind: 'attribute' },
+                ],
+            },
+        },
     },
 
     site: 'https://mcnavody.eu',
@@ -32,11 +73,6 @@ export default defineConfig({
         '/cs/[...slug]': '/[...slug]',
     },
     integrations: [
-        mermaid({
-            theme: 'forest',
-            autoTheme: true
-        }),
-
         starlight({
             favicon: '/favicon.png',
             title: 'MC Návody',
@@ -74,16 +110,14 @@ export default defineConfig({
                 starlightDocSearch({
                     appId: 'VN4YC1YU0P',
                     apiKey: 'cb8d2704568851ce8ca465f55a589207',
-                    indexName: 'mcnavody',
+                    indices: ['mcnavody'],
                 }),
                 starlightLinksValidator(),
             ],
 
             customCss: [
-                '@fontsource/plus-jakarta-sans/400.css',
-                '@fontsource/plus-jakarta-sans/600.css',
-                '@fontsource/plus-jakarta-sans/700.css',
-                '@fontsource/jetbrains-mono/400.css',
+                '@fontsource-variable/plus-jakarta-sans',
+                '@fontsource-variable/jetbrains-mono',
                 './src/styles/custom.css',
             ],
             social: [
@@ -129,6 +163,8 @@ export default defineConfig({
                 }
             ],
         }),
+
+        cspInlineHashes(),
 
     ],
 });

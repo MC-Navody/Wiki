@@ -1,0 +1,123 @@
+name: Produkční nasazení
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  verify-branch:
+    name: Ověření větve main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Kontrola, že nasazení běží z větve main
+        env:
+          CURRENT_REF: ${{ github.ref }}
+        run: |
+          if [ "$CURRENT_REF" != "refs/heads/main" ]; then
+            echo "Produkční nasazení lze spustit pouze z větve main (aktuální ref: $CURRENT_REF)." >&2
+            exit 1
+          fi
+
+  deploy:
+    name: Nasazení (production)
+    needs: verify-branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://mcnavody.eu
+
+    steps:
+      - name: Připojení k serveru a nasazení
+        uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2 # v1.2.5
+        env:
+          APP_DIR: /var/www/mcnavody.eu
+          DEPLOY_BRANCH: main
+          DEPLOY_SHA: ${{ github.sha }}
+          ENVIRONMENT_URL: https://mcnavody.eu
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SERVER_PORT }}
+          fingerprint: ${{ vars.SERVER_SSH_FINGERPRINT }}
+          command_timeout: 12m
+          envs: APP_DIR,DEPLOY_BRANCH,DEPLOY_SHA,ENVIRONMENT_URL
+          script: |
+            set -euo pipefail
+            cd "$APP_DIR"
+
+            echo "===> Stahuji změny z Git repozitáře..."
+            git fetch --prune origin "$DEPLOY_BRANCH"
+
+            echo "===> Aktualizuji zdrojový kód ($DEPLOY_SHA)..."
+            git checkout --force -B "$DEPLOY_BRANCH" "$DEPLOY_SHA"
+
+            echo "===> Instaluji npm závislosti..."
+            npm ci --ignore-scripts --no-audit --no-fund
+
+            echo "===> Zajišťuji Playwright Chromium pro rehype-mermaid..."
+            if [ "$(id -u)" -eq 0 ] && ! dpkg -s libgbm1 libnss3 >/dev/null 2>&1; then
+              npx playwright install-deps chromium
+            fi
+            npx playwright install chromium
+
+            echo "===> Sestavuji produkční build..."
+            npm run build
+
+            echo "===> Nastavuji oprávnění dist/..."
+            chown -R www-data:www-data dist/
+            chmod -R u=rwX,g=rX,o=rX dist/
+
+            echo "===> Kontroluji dostupnost webu ($ENVIRONMENT_URL)..."
+            HEALTHCHECK_URL="${ENVIRONMENT_URL%/}/"
+            HEALTHCHECK_HOST="${ENVIRONMENT_URL#https://}"
+            HEALTHCHECK_HOST="${HEALTHCHECK_HOST#http://}"
+            HEALTHCHECK_HOST="${HEALTHCHECK_HOST%%/*}"
+            HEALTHCHECK_HOST="${HEALTHCHECK_HOST%%:*}"
+
+            healthcheck_ok=0
+            for attempt in 1 2 3 4 5; do
+              case "$HEALTHCHECK_URL" in
+                https://*)
+                  rc=0
+                  curl --fail --silent --show-error --max-time 10 --insecure \
+                    --resolve "${HEALTHCHECK_HOST}:443:127.0.0.1" \
+                    "$HEALTHCHECK_URL" >/dev/null || rc=$?
+                  if [ "$rc" -eq 0 ]; then
+                    healthcheck_ok=1
+                    break
+                  fi
+                  if [ "$rc" -eq 7 ]; then
+                    if curl --fail --silent --show-error --max-time 10 \
+                      --resolve "${HEALTHCHECK_HOST}:80:127.0.0.1" \
+                      "http://${HEALTHCHECK_HOST}/" >/dev/null; then
+                      healthcheck_ok=1
+                      break
+                    fi
+                  fi
+                  ;;
+                *)
+                  if curl --fail --silent --show-error --max-time 10 \
+                    --resolve "${HEALTHCHECK_HOST}:80:127.0.0.1" \
+                    "$HEALTHCHECK_URL" >/dev/null; then
+                    healthcheck_ok=1
+                    break
+                  fi
+                  ;;
+              esac
+              echo "Pokus $attempt/5 selhal, čekám 3 s..."
+              sleep 3
+            done
+
+            if [ "$healthcheck_ok" -ne 1 ]; then
+              echo "Healthcheck selhal: $HEALTHCHECK_URL (lokálně přes 127.0.0.1)" >&2
+              exit 1
+            fi
+            echo "Healthcheck OK: $HEALTHCHECK_URL"

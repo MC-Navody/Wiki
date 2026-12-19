@@ -46,19 +46,22 @@ Vyber si platformu, na které tvůj server běží:
 
                 ```yaml
                 bedrock:
-                # IP adresa pro naslouchání (0.0.0.0 = všechny rozhraní)
-                address: 0.0.0.0
-                # Port pro Bedrock připojení (UDP)
-                port: 19132
+                  # IP adresa pro naslouchání (0.0.0.0 = všechna rozhraní)
+                  address: 0.0.0.0
+                  # Port pro Bedrock připojení (UDP)
+                  port: 19132
                 ```
 
             5. **Pouze pro Offline mode (Floodgate):**
-                V `config.yml` (Geyser) najdi sekci `remote` a změň typ ověření:
+                V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích Geyseru se jmenovala `remote`)* a změň typ ověření (při `address: auto` a nainstalovaném Floodgate na stejné proxy ho Geyser většinou rozpozná automaticky):
 
                 ```yaml
-                remote:
-                auth-type: floodgate
+                java:
+                  address: auto
+                  auth-type: floodgate
                 ```
+
+                *Tip:* Pokud některé backend pluginy potřebují využívat Floodgate API, nainstaluj Floodgate i na backend servery, v configu Floodgate na proxy zapni `send-floodgate-data: true` a zkopíruj soubor `key.pem` z proxy do složky `plugins/floodgate/` na backend serverech.
 
             6. Ulož soubor a restartuj proxy.
         </Steps>
@@ -88,17 +91,20 @@ Vyber si platformu, na které tvůj server běží:
 
                 ```yaml
                 bedrock:
-                address: 0.0.0.0
-                port: 19132
+                  address: 0.0.0.0
+                  port: 19132
                 ```
 
             5. **Pouze pro Offline mode (Floodgate):**
-                V `config.yml` (Geyser) změň typ ověření:
+                V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích se jmenovala `remote`)* a změň typ ověření:
 
                 ```yaml
-                remote:
-                auth-type: floodgate
+                java:
+                  address: auto
+                  auth-type: floodgate
                 ```
+
+                *Tip:* Pokud backend pluginy využívají Floodgate API, nainstaluj Floodgate i na backend servery, na proxy nastav `send-floodgate-data: true` a zkopíruj `key.pem` z proxy do `plugins/floodgate/` na backend serverech.
 
             6. Ulož soubor a restartuj proxy.
         </Steps>
@@ -128,16 +134,17 @@ Vyber si platformu, na které tvůj server běží:
 
                 ```yaml
                 bedrock:
-                address: 0.0.0.0
-                port: 19132
+                  address: 0.0.0.0
+                  port: 19132
                 ```
 
             5. **Pouze pro Offline mode (Floodgate):**
-                V `config.yml` (Geyser) změň typ ověření:
+                V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích se jmenovala `remote`)* a změň typ ověření (při `address: auto` a Floodgate na stejném serveru Geyser typ ověření obvykle detekuje sám):
 
                 ```yaml
-                remote:
-                auth-type: floodgate
+                java:
+                  address: auto
+                  auth-type: floodgate
                 ```
 
             6. Ulož soubor a restartuj server.
@@ -202,4 +209,8 @@ Máš-li vlastní VPS/VDS a používáš firewall (např. UFW nebo IPTables), ne
 Bedrock edice komunikuje přes protokol **UDP** (zatímco Java edice používá TCP).
 
 Při povolování portu (např. 19132) se ujisti, že povoluješ **UDP** protokol. Pokud povolíš pouze TCP, Bedrock hráči se nepřipojí!
+:::
+
+:::tip[Aktualizace Bedrock klientů]
+Bedrock klienti se na mobilech a konzolích aktualizují automaticky – někdy o něco dříve než vyjde aktualizace pro Java server (např. MC 26.4.1). V kombinaci s pluginem **[ViaVersion](/pluginy/jine-verze/)** a pravidelným aktualizováním GeyserMC udržíš cross-play funkční i při vydání nových verzí.
 :::

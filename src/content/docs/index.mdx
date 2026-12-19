@@ -16,12 +16,12 @@ hero:
       link: https://log.mcnavody.eu/
       icon: document
       variant: secondary
-      attrs: { target: _blank }
+      attrs: { target: _blank, rel: 'noopener noreferrer' }
     - text: Náš Discord
       link: https://discord.mcnavody.eu/
       icon: discord
       variant: secondary
-      attrs: { target: _blank }
+      attrs: { target: _blank, rel: 'noopener noreferrer' }
 ---
 
 
@@ -32,7 +32,7 @@ import {CardGrid, LinkCard} from '@astrojs/starlight/components';
 <CardGrid stagger>
     <LinkCard
         title="Herní jádro"
-        description={`Proč už v roce ${new Date().getFullYear()} nepoužívat Spigot? Zjisti, jaký je rozdíl mezi Paper, Pufferfish a Purpur.`}
+        description={`Proč už v roce ${new Date().getFullYear()} nepoužívat Spigot? Zjisti, jaký je rozdíl mezi Paper, Purpur a Leaf.`}
         href="/nastaveni/herni-servery/"
         icon="seti:hex"
     />
@@ -97,13 +97,13 @@ import {CardGrid, LinkCard} from '@astrojs/starlight/components';
         description="Máš ban na našem Discordu? Zde si můžeš požádat o unban."
         href="https://odvolani.mcnavody.eu/"
         icon="email"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
     />
     <LinkCard
         title="Status služeb"
         description="Zkontroluj, zda naše weby a služby fungují správně."
         href="https://status.bbhost.cz/status/mcnavody"
         icon="signal"
-        target="_blank"
+        target="_blank" rel="noopener noreferrer"
     />
 </CardGrid>

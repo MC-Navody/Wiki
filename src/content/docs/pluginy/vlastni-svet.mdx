@@ -23,6 +23,10 @@ Než začneš cokoli nahrávat, zkontroluj složku se světem. Otevři ji a ujis
 Pokud po otevření složky vidíš další složku se stejným názvem a teprve v ní jsou data, server svět nenajde. Musíš obsah přesunout o úroveň výš.
 :::
 
+:::note[Paper 26.1+ a složky dimenzí]
+Moderní **Paper 26.x (včetně 26.4.1)** ukládá Overworld, Nether i End uvnitř složky `world/dimensions/minecraft/` (`overworld`, `the_nether`, `the_end`) místo starých samostatných kořenových složek `world_nether` a `world_the_end`.
+:::
+
 ---
 
 ## 2. Nastavení jako Hlavní svět
@@ -38,12 +42,14 @@ Tato metoda nahradí tvůj aktuální svět (Survival, Lobby) tím, který nahr�
     6. **Zapni server.**
 </Steps>
 
-*Poznámka: Pokud nahráváš starší mapu (např. z verze 1.16 nebo 1.21) na server 26.3, první spuštění může trvat déle, protože server musí zkonvertovat formát chunků.*
+*Poznámka: Pokud nahráváš starší mapu (např. z verze 1.16 nebo 1.21) na server 26.4.1, první spuštění může trvat déle – Paper provede konverzi chunků i automatickou migraci složek dimenzí (`WorldFolderMigration`). Před spuštěním měj vždy zálohu.*
 
 ---
 
 ## 3. Nastavení jako Vedlejší svět (Multiverse)
-Pokud chceš mít na serveru více světů najednou (např. Survival + Creative + Parkour), potřebuješ plugin **[Multiverse-Core](https://modrinth.com/plugin/multiverse-core)**.
+Pokud chceš mít na serveru více světů najednou (např. Survival + Creative + Parkour), potřebuješ plugin **[Multiverse-Core](https://modrinth.com/plugin/multiverse-core)** (aktuálně **verze 5** s novými příkazy a podporou příznaků typu `--generator`).
+
+*Poznámka:* Na **Paperu 26.x** dbej při importu dimenzí na kompatibilitu názvů prostředí a namespaced klíčů (např. `minecraft:the_nether`).
 
 <Steps>
     1. Nainstaluj plugin **Multiverse-Core** a restartuj server.
@@ -78,6 +84,7 @@ Pokud nahráváš Nether, End nebo prázdný svět, musíš příkaz upravit.
         ```bash
         /mv import jmeno_slozky NORMAL -g VoidGen
         ```
+        *(V Multiverse-Core 5 funguje jak zkrácené `-g VoidGen`, tak dlouhý příznak `--generator VoidGen`.)*
     </TabItem>
 </Tabs>
 

@@ -11,6 +11,10 @@ import { Steps, FileTree, Aside } from '@astrojs/starlight/components';
   Nikdy nikomu neukazuj **Token** svého bota. Token slouží jako heslo, kterým se plugin přihlašuje k ovládání bota.
 </Aside>
 
+<Aside type="note" title="DiscordSRV Ascension (v3)">
+  Pro produkční servery (včetně MC 26.4) stále doporučujeme stabilní verzi **DiscordSRV** z Modrinthu nebo SpigotMC. Nová generace **DiscordSRV Ascension (v3)** je momentálně ve veřejném testování a její API i konfigurace se mohou ještě měnit.
+</Aside>
+
 ## Vytvoření Discord Bota
 
 Než nahrajeme plugin na server, musíme si vytvořit "aplikaci" na Discordu.
@@ -74,7 +78,6 @@ Najdi řádek `BotToken` a vlož token, který jsme zkopírovali v prvním kroku
 ```yaml
 # Token bota z Developer Portalu
 BotToken: "OTk4N...zde_bude_tvuj_dlouhy_token...XxX"
-
 ```
 
 ### 2. Nastavení chatu (Global)
@@ -85,7 +88,6 @@ ID získáš kliknutím pravým na kanál -> Kopírovat ID.
 ```yaml
 # Formát je "název-kanálu": "ID_KANÁLU"
 Channels: {"global": "123456789012345678"}
-
 ```
 
 ### 3. Nastavení konzole (Volitelné)
@@ -99,7 +101,6 @@ Pokud chceš vidět konzoli serveru v privátním kanálu na Discordu, nastav `D
 ```yaml
 # ID kanálu pro konzoli (nech 000000000000000000 pro vypnutí)
 DiscordConsoleChannelId: "987654321098765432"
-
 ```
 
 Po nastavení soubor ulož a **zapni server**.
@@ -109,9 +110,8 @@ Po nastavení soubor ulož a **zapni server**.
 Aby DiscordSRV fungoval naplno (např. pro synchronizaci ranků), hráči si musí propojit svůj Minecraft účet s Discordem.
 
 1. Hráč na serveru napíše příkaz:
-```cmd
+```bash
 /discord link
-
 ```
 
 

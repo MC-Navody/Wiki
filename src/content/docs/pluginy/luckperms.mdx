@@ -21,8 +21,7 @@ LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric..
 
         <Steps>
             1. Stáhni **LuckPerms** (Bukkit) z [oficiálního webu](https://luckperms.net/download).
-            2. Stáhni plugin **[Vault](https://www.spigotmc.org/resources/vault.34315/)** (propojuje LuckPerms s chatem
-                a ekonomikou).
+            2. Stáhni plugin **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** (aktivně udržovaný a zpětně kompatibilní nástupce Vaultu s podporou 26.4 a Folie – propojuje LuckPerms s chatem a ekonomikou).
             3. Oba soubory nahraj do složky `/plugins/`.
             4. Restartuj server.
         </Steps>
@@ -40,7 +39,7 @@ LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric..
 
             2. **Instalace na Backend servery (Survival, Lobby...)**
                 * Stáhni LuckPerms pro **Bukkit** z [oficiálního webu](https://luckperms.net/download).
-                * Stáhni plugin **Vault**.
+                * Stáhni plugin **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** (moderní náhrada původního Vaultu).
                 * Nahraj **oba** pluginy do složky `/plugins/` na **každém herním serveru** (Lobby, Survival, Skyblock...).
                 * *Toto slouží pro prefixy v chatu, barvičky v tablistu a práva k herním příkazům.*
 
@@ -81,10 +80,10 @@ Tento postup proveď na **všech serverech** (Proxy, Lobby, Survival...):
     3. Vyplň údaje k databázi (všechny servery musí mít stejné údaje!):
         ```yaml
         data:
-        address: "localhost"
-        database: "minecraft"
-        username: "root"
-        password: "mojeheslo"
+          address: "localhost"
+          database: "minecraft"
+          username: "root"
+          password: "mojeheslo"
         ```
 
     4. **Důležité: Pojmenování serverů**
@@ -153,7 +152,7 @@ Pokud raději používáš příkazy, zde je rychlý návod, jak vytvořit zákl
 
 ```
 
-*(Aby byl prefix vidět, potřebuješ na herním serveru plugin na formátování chatu, např. **LPC** nebo **EssentialsChat**).*
+*(Aby byl prefix vidět, potřebuješ na herním serveru plugin na formátování chatu, např. **LPC Minimessage**, **Chatty** nebo **EssentialsChat**).*
 
 ### Dědičnost (Inheritance)
 

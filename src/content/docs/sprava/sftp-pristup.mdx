@@ -14,7 +14,7 @@ Ten je skvělý na rychlé úpravy konfigurace nebo nahrání jednoho malého pl
 Hostingy mohou podporovat jeden nebo oba tyto protokoly. Z uživatelského pohledu fungují stejně, liší se hlavně v bezpečnosti a použitém portu.
 
 * **SFTP (Secure):** Modernější, bezpečnější, data jsou šifrována. Většina herních hostingů běží na portu **2022**.
-* **FTP:** Starší protokol, méně bezpečný. Obvykle běží na portu **21**.
+* **FTP:** Starší nešifrovaný protokol, který přenáší hesla i soubory v otevřeném textu (plaintext). Obvykle běží na portu **21** – kdykoli hosting podporuje **SFTP**, vždy jej upřednostni před FTP.
 
 ## Výběr klienta
 
@@ -23,10 +23,10 @@ Doporučujeme jeden z těchto programů. Oba podporují SFTP i FTP a jsou zdarma
 <CardGrid>
     <LinkCard title="WinSCP"
               description="Doporučeno pro Windows. Přehledný, jednoduchý a v češtině."
-              href="https://winscp.net/eng/download.php" target="_blank"/>
+              href="https://winscp.net/eng/download.php" target="_blank" rel="noopener noreferrer"/>
     <LinkCard title="FileZilla"
               description="Populární multiplatformní klient (Windows, Mac, Linux)."
-              href="https://filezilla-project.org/download.php?type=client" target="_blank"/>
+              href="https://filezilla-project.org/download.php?type=client" target="_blank" rel="noopener noreferrer"/>
 </CardGrid>
 
 ## Kde najdu přihlašovací údaje?

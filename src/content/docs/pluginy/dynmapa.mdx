@@ -10,15 +10,18 @@ Dynmap je legenda mezi pluginy. Umožňuje zobrazit tvůj Minecraft svět v proh
 
 ## Je Dynmap pro tebe?
 
-Dynmap je velmi náročná na **místo na disku** a **výkon procesoru**. Před instalací zvaž alternativu.
+Dynmap je velmi náročná na **místo na disku** a **výkon procesoru** a na nejnovějších verzích Minecraftu (26.x / 26.4) se aktualizuje pomaleji než konkurence. Před instalací proto zvaž modernější alternativu (**Squaremap** pro 2D nebo **BlueMap** pro 3D).
 
 <CardGrid>
-    <LinkCard title="Squaremap (Doporučeno)"
-              description="Moderní, ultra-rychlá mapa. Zabírá o 90 % méně místa než Dynmap a renderuje svět bleskově."
-              href="https://modrinth.com/plugin/squaremap" target="_blank" icon="rocket"/>
+    <LinkCard title="Squaremap (Doporučeno – 2D)"
+              description="Moderní, ultra-rychlá 2D mapa. Zabírá o 90 % méně místa než Dynmap a renderuje svět bleskově."
+              href="https://modrinth.com/plugin/squaremap" target="_blank" rel="noopener noreferrer" icon="rocket"/>
+    <LinkCard title="BlueMap (Doporučeno – 3D)"
+              description="Moderní 3D mapa využívající WebGL v prohlížeči hráče. Aktivně udržovaná i pro nové verze."
+              href="https://modrinth.com/plugin/bluemap" target="_blank" rel="noopener noreferrer" icon="star"/>
     <LinkCard title="Dynmap"
-              description="Klasika. Má 3D pohled a mnoho doplňků, ale je extrémně náročná na disk (GB dat) a pomalá."
-              href="https://modrinth.com/plugin/dynmap" target="_blank" icon="document"/>
+              description="Klasika. Má 3D pohled a mnoho doplňků, ale je extrémně náročná na disk (GB dat), pomalá a na 26.x se aktualizuje se zpožděním."
+              href="https://modrinth.com/plugin/dynmap" target="_blank" rel="noopener noreferrer" icon="document"/>
 </CardGrid>
 
 ---
@@ -123,7 +126,7 @@ Renderování mapy extrémně zatěžuje procesor. Spouštěj ho ideálně v noc
 
     1. **Předgeneruj svět**
         Použij plugin **Chunky** a vygeneruj svět. Pokud to neuděláš, Dynmapa bude mít černé díry.
-        *(Více v sekci [Doporučené pluginy](/pluginy/dop-pluginy/#-survival-a-svět)*
+        *(Více v návodu [Předgenerace světa](/pluginy/predgenerace-sveta/))*
     2. **Spusť Fullrender**
         Jdi na server (nebo do konzole) a napiš příkaz:
         ```bash
@@ -141,4 +144,4 @@ Renderování mapy extrémně zatěžuje procesor. Spouštěj ho ideálně v noc
 
 Pokud jsi vše nastavil správně, mapa je dostupná na IP adrese tvého serveru s portem, který jsi nastavil.
 
-Například: `http://82.257.17.10:8123`
+Například: `http://82.208.17.10:8123`

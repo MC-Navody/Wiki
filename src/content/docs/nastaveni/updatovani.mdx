@@ -45,7 +45,7 @@ Nikdy neupdatuj pluginy příkazem `/reload` nebo pomocí pluginů typu PlugMan 
 
 ## Jak aktualizovat jádro serveru (Paper/Purpur)?
 
-Aktualizace samotného serveru (souboru `server.jar`) v rámci stejné verze hry (např. z Paper buildu 10 na nový Paper build pro verzi 26.3) je snadná.
+Aktualizace samotného serveru (souboru `server.jar`) v rámci stejné verze hry (např. z Paper buildu 10 na nový Paper build pro verzi 26.4.1) je snadná.
 
 <Steps>
 
@@ -65,13 +65,15 @@ Nikdy nepřepisuj `server.jar`, když server běží! Soubor by se mohl poškodi
 
 ## Přechod na novou verzi hry (Upgrade)
 
-Přechod mezi hlavními verzemi (např. z **1.21** na **26.3**) je složitější proces. Zde musíš být obzvlášť opatrný.
+Přechod mezi hlavními verzemi (např. z **1.21** nebo **26.3** na **26.4.1**) je složitější proces. Zde musíš být obzvlášť opatrný.
 
 ### 1. Příprava
 
 * **Java 25:** Ujisti se, že tvůj hosting nebo VPS používá **Javu 25**. Verzi 26.x na starší Javě (Java 21 či starší) nespustíš.
-* **Pluginy:** Mezi verzemi dochází ke změnám v interním kódu hry a API. Staré pluginy na verzi 26.3 **nemusí fungovat** nebo budou házet chyby. Musíš stáhnout aktuální verze všech pluginů určené pro verzi 26.3 / 26.x.
-* **Záloha:** Zopakuji to znovu – udělej si zálohu.
+* **Pluginy:** Mezi verzemi dochází ke změnám v interním kódu hry a API. Staré pluginy na verzi 26.4.1 **nemusí fungovat** nebo budou házet chyby. Musíš stáhnout aktuální verze všech pluginů určené pro verzi 26.4.1 / 26.x.
+* **Proxy a protokolové pluginy:** Pokud provozuješ síť serverů nebo cross-play, nezapomeň aktualizovat i **Velocity (4.x na Javě 25)**, **ViaVersion** a případně **GeyserMC**.
+* **Migrace složek světů (z pre-26.1):** Při přechodu z verze 1.21.x na 26.x spustí Paper automatickou migraci (`WorldFolderMigration`), která přesune složky `world_nether` a `world_the_end` do nové vanillové struktury `world/dimensions/minecraft/...`.
+* **Záloha:** Zopakuji to znovu – udělej si kompletní zálohu ještě před prvním spuštěním.
 
 ### 2. Proces upgradu
 
@@ -79,7 +81,7 @@ Přechod mezi hlavními verzemi (např. z **1.21** na **26.3**) je složitějš�
 
     1. Vypni server.
 
-    2. Nahraď `server.jar` novou verzí (např. pro 26.3).
+    2. Nahraď `server.jar` novou verzí (např. pro 26.4.1).
 
     3. Aktualizuj všechny pluginy.
 
@@ -99,5 +101,5 @@ Přechod mezi hlavními verzemi (např. z **1.21** na **26.3**) je složitějš�
 </Steps>
 
 :::danger[Cesta zpět neexistuje]
-Minecraft nepodporuje downgrade! Pokud jednou načteš svět na verzi 26.3, už ho **nikdy nespustíš na starší verzi (např. 1.21)** bez toho, aby se poškodil nebo resetoval. Jediná cesta zpět je obnova ze zálohy.
+Minecraft nepodporuje downgrade! Pokud jednou načteš svět na verzi 26.4.1, už ho **nikdy nespustíš na starší verzi (např. 1.21)** bez toho, aby se poškodil nebo resetoval. Jediná cesta zpět je obnova ze zálohy.
 :::

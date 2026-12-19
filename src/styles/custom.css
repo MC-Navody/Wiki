@@ -1,6 +1,6 @@
 :root {
-    --sl-font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    --sl-font-family-mono: 'JetBrains Mono', monospace;
+    --sl-font-family: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+    --sl-font-family-mono: 'JetBrains Mono Variable', monospace;
     --sl-content-width: 75rem;
     --radius: 12px;
     --sl-border-radius-small: var(--radius);
@@ -170,4 +170,15 @@ footer {
 
 .DocSearch-NoResults-Prefill-List {
     display: none !important;
+}
+
+.sl-markdown-content picture:has(> img[id^="mermaid-"]) {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+.sl-markdown-content img[id^="mermaid-"] {
+    max-width: 100%;
+    height: auto;
 }

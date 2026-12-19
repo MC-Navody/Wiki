@@ -8,7 +8,7 @@ import {Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
 
 Pokud chceš na server pustit i hráče bez originálního Minecraftu (Warez), musíš mít autentizační plugin. Bez něj by se kdokoliv mohl připojit za tvůj nick a získat operátorská práva nebo vykrást tvé věci.
 
-V tomto návodu použijeme moderní plugin **[LibreLogin](https://modrinth.com/plugin/libre-login)**, který funguje skvěle na Velocity i Paperu a podporuje automatické přihlášení pro hráče se zakoupeným Minecraftem.
+V tomto návodu použijeme moderní plugin **[LibreLogin](https://modrinth.com/plugin/libre-login)**, který funguje skvěle na Velocity i Paperu a podporuje automatické přihlášení pro hráče se zakoupeným Minecraftem. *(Pro nejnovější verze MC 26.x a Velocity 4 existují i aktivně udržované komunitní forky, např. **LibreLogin Next**; samotný LibreLogin i NanoLimbo běží bez problémů na Javě 21 i 25.)*
 
 ## Instalace a Nastavení
 
@@ -64,9 +64,9 @@ Vyber si platformu, kterou používáš.
         <Steps>
             1. **Příprava světa**
                 Aby hráči nemohli ničit hlavní svět před přihlášením, vytvoř pro ně speciální svět.
-                * Nainstaluj plugin **[Multiverse-Core](https://github.com/Multiverse/Multiverse-Core/releases)** a
-                **[Voidgen](https://www.spigotmc.org/resources/voidgen.25391/)**.
-                * Vytvoř svět: `/mv create auth normal -g VoidGen` (doporučujeme prázdný svět).
+                * Nainstaluj plugin **[Multiverse-Core](https://modrinth.com/plugin/multiverse-core)** a
+                **[VoidGen](https://modrinth.com/plugin/voidgen)**.
+                * Vytvoř svět: `/mv create auth normal -g VoidGen` (v **Multiverse-Core 5** funguje i moderní příznak `--generator VoidGen`).
                 * Nastav spawn: Jdi do světa a napiš `/mv setspawn`.
 
             2. **Instalace pluginu**
@@ -156,7 +156,7 @@ Přecházíš ze starého AuthMe? LibreLogin umí importovat data.
             ```yaml
             # Nastavení migrace z jiných pluginů
             migration {
-                old - database {
+                old-database {
                     # Pokud jste měli AuthMe na MySQL, vyplňte sekci mysql výše.
                     # Pokud jste měli AuthMe na SQLite (soubor), vyplňte sekci níže:
                     sqlite {
@@ -175,6 +175,6 @@ Přecházíš ze starého AuthMe? LibreLogin umí importovat data.
 
 
     4. Spusť server. Sleduj konzoli, zda migrace proběhla úspěšně.
-    5. Po dokončení vypni v configu migraci (`enabled = false`) a restartuj server.
+    5. Po dokončení vypni v configu migraci (`on-next-startup = false`) a restartuj server.
 
 </Steps>

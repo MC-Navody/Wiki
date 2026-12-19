@@ -16,7 +16,7 @@ Místo složitého kopírování a upravování čísel ti doporučuji použít 
 
 <CardGrid>
     <LinkCard title="Flags.sh" description="Generátor startovacích argumentů pro Paper, Velocity a další."
-              href="https://flags.sh/" target="_blank" icon="rocket"/>
+              href="https://flags.sh/" target="_blank" rel="noopener noreferrer" icon="rocket"/>
 </CardGrid>
 
 ---
@@ -42,47 +42,43 @@ Doporučuji nastavit `Xmx` a `Xms` na cca **85-90 %** celkové kapacity, kterou 
 Vyber si typ serveru, který používáš:
 
 <Tabs>
-    <TabItem label="📄 Paper / Purpur (G1GC)">
-        Standardní Aikarovy flagy. Vhodné pro drtivou většinu serverů (Paper, Purpur, Spigot).
+    <TabItem label="📄 Paper / Purpur (G1GC - Aikar)">
+        Standardní Aikarovy flagy. Ideální pro drtivou většinu serverů do **12 GB RAM** (Paper, Purpur, Leaf).
         *Nezapomeň změnit hodnotu RAM (první dva argumenty) podle potřeby.*
 
+        *Tip pro Javu 25:* Pro další úsporu paměti můžeš volitelně přidat flag `-XX:+UseCompactObjectHeaders`.
+
         ```bash
-        java -Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200
-        -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1HeapWastePercent=5
-        -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90
-        -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1
-        -Dusing.aikars.flags=[https://mcflags.emc.gs](https://mcflags.emc.gs) -Daikars.new.flags=true
-        -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -jar
-        server.jar --nogui
+        java -Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar server.jar --nogui
         ```
     </TabItem>
 
-    <TabItem label="🐡 Pufferfish (SIMD)">
-        Pufferfish (a jeho forky jako Purpur) umí využít **vektorové operace (SIMD)** pro zrychlení matematických
-        výpočtů.
-        Vyžaduje to moderní Javu (17+) a přidání modulu `--add-modules=jdk.incubator.vector`.
+    <TabItem label="🍃 Leaf / SIMD (Vektorové operace)">
+        Leaf, Purpur (a starší Pufferfish) umí využít **vektorové operace (SIMD)** pro zrychlení matematických výpočtů.
+        Vyžaduje to moderní Javu (17+ / **25**) a přidání modulu `--add-modules=jdk.incubator.vector`.
 
         *Poznámka: V konzoli se může objevit varování o "Incubator module", to je v pořádku.*
 
         ```bash
-        java -Xms6G -Xmx6G --add-modules=jdk.incubator.vector -XX:+UseG1GC -XX:+ParallelRefProcEnabled
-        -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch
-        -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15
-        -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32
-        -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1
-        -Dusing.aikars.flags=[https://mcflags.emc.gs](https://mcflags.emc.gs) -Daikars.new.flags=true
-        -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -jar
-        server.jar --nogui
+        java -Xms6G -Xmx6G --add-modules=jdk.incubator.vector -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar server.jar --nogui
+        ```
+    </TabItem>
+
+    <TabItem label="⚡ ZGC (Java 25, 12+ GB RAM)">
+        Pro velké servery s **12–16+ GB RAM** a dostatkem CPU jader může být **Generational ZGC** lepší než G1GC – nabízí téměř neznatelné pauzy (pod 1 ms) a mnohem kratší startovací příkaz.
+
+        *Pozor:* Na **Javě 25** je generační režim součástí `-XX:+UseZGC` nativně. **Nepřidávej** starý flag `-XX:+ZGenerational` z Javy 21, jinak může vyvolat varování nebo pád při startu!
+
+        ```bash
+        java -Xms14G -Xmx14G -XX:+UseZGC -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -jar server.jar --nogui
         ```
     </TabItem>
 
     <TabItem label="🚀 Velocity Proxy">
-        Proxy server (Velocity) funguje jinak než herní server, nepotřebuje tolik RAM a má jiné chování Garbage
-        Collectoru.
+        Proxy server (**Velocity 4.x** na **Javě 25**) funguje jinak než herní server, nepotřebuje tolik RAM a má jiné chování Garbage Collectoru.
 
         ```bash
-        java -Xms1G -Xmx1G -XX:+UseG1GC -XX:G1HeapRegionSize=4M -XX:+UnlockExperimentalVMOptions
-        -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch -XX:MaxInlineLevel=15 -jar server.jar --nogui
+        java -Xms1G -Xmx1G -XX:+UseG1GC -XX:G1HeapRegionSize=4M -XX:+UnlockExperimentalVMOptions -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch -XX:MaxInlineLevel=15 -jar velocity.jar
         ```
     </TabItem>
 </Tabs>
@@ -94,7 +90,8 @@ Pokud používáš hosting s panelem **Pterodactyl** nebo **Pelican** (běží v
 * **Problém:** Tento flag nutí Javu při startu "osahat" a vynulovat celou přidělenou RAM. V kontejnerovém prostředí to může trvat dlouho, nebo to systém vyhodnotí jako zaseknutí a server zabije (Kill).
 * **Řešení:** Pokud se server po přidání flagů restartuje nebo padá při startu, **odeber** z příkazu část `-XX:+AlwaysPreTouch`.
 
-### Generational ZGC (Java 21+)
-Možná jsi slyšel o **ZGC**, novém Garbage Collectoru v Javě 21.
-* Pro servery s **velkou RAM (nad 16 GB)** může být ZGC lepší než G1GC (žádné záseky).
-* Pro běžné servery (do 12 GB) je **G1GC (Aikar)** stále stabilnější a ověřenější volbou. Pokud nevíš co děláš, zůstaň u Aikara.
+### Generational ZGC (Java 25)
+V Javě 25 je generační režim **ZGC** plně vyzrálý a aktivní přímo pod flagem `-XX:+UseZGC` (**nepoužívej** starý flag `-XX:+ZGenerational` z Javy 21).
+* Pro servery s **velkou RAM (12–16+ GB)** a moderním vícejádrovým procesorem může být ZGC lepší než G1GC (minimální pauzy při čištění paměti).
+* Pro běžné servery (**do 12 GB RAM**) je **G1GC (Aikar)** stále stabilnější a šetrnější k CPU. Pokud chceš na Javě 25 snížit spotřebu paměti u G1GC, můžeš vyzkoušet flag `-XX:+UseCompactObjectHeaders`.
+* Po změně flagů vždy zkontroluj výkon pomocí profileru **Spark**.
