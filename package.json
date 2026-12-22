@@ -29,6 +29,6 @@
     "parse5": "^8.1.1",
     "playwright": "^1.66.1",
     "rehype-mermaid": "^3.0.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   }
 }
