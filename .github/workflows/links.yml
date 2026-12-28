@@ -26,6 +26,18 @@ jobs:
 
       - name: Kontrola odkazů v MDX souborech
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        # --root-dir allows lychee to resolve root-relative links before --scheme filters to http/https only.
+        # winscp.net is live but times out from GitHub Actions AWS runners.
         with:
-          args: --verbose --no-progress --accept 200,204,206,301,302,307,308,403,429 --exclude '82\.208\.17\.10' --exclude 'localhost' --exclude '127\.0\.0\.1' --exclude 'mcflags\.emc\.gs' 'src/content/docs/**/*.mdx'
+          args: >-
+            --verbose --no-progress
+            --root-dir src/content/docs
+            --scheme http --scheme https
+            --accept 200,204,206,301,302,307,308,403,429
+            --exclude '82\.208\.17\.10'
+            --exclude 'localhost'
+            --exclude '127\.0\.0\.1'
+            --exclude 'mcflags\.emc\.gs'
+            --exclude 'winscp\.net'
+            'src/content/docs/**/*.mdx'
           fail: true
