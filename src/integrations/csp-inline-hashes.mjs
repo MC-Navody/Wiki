@@ -1,8 +1,8 @@
-import { createHash } from 'node:crypto';
-import { readdir, readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { parse } from 'parse5';
+import {createHash} from 'node:crypto';
+import {readdir, readFile, writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {parse} from 'parse5';
 
 /**
  * Recursively collects all HTML files inside a directory.
@@ -10,7 +10,7 @@ import { parse } from 'parse5';
  * @returns {Promise<string[]>}
  */
 async function collectHtmlFiles(dir) {
-    const entries = await readdir(dir, { withFileTypes: true });
+    const entries = await readdir(dir, {withFileTypes: true});
     const files = [];
     for (const entry of entries) {
         const fullPath = join(dir, entry.name);
@@ -98,7 +98,7 @@ function inspectDocument(document) {
     }
 
     visit(document, false);
-    return { cspMeta, inlineScripts };
+    return {cspMeta, inlineScripts};
 }
 
 /**
@@ -109,11 +109,11 @@ function inspectDocument(document) {
  * @returns {string}
  */
 export function addInlineScriptHashes(html) {
-    const document = parse(html, { sourceCodeLocationInfo: true });
-    const { cspMeta, inlineScripts } = inspectDocument(document);
+    const document = parse(html, {sourceCodeLocationInfo: true});
+    const {cspMeta, inlineScripts} = inspectDocument(document);
     if (!cspMeta) return html;
 
-    const { contentValue, contentAttrLoc } = cspMeta;
+    const {contentValue, contentAttrLoc} = cspMeta;
     const hasTrailingSemicolon = contentValue.trimEnd().endsWith(';');
     const directives = contentValue
         .split(';')
@@ -155,7 +155,7 @@ export default function cspInlineHashes() {
     return {
         name: 'csp-inline-hashes',
         hooks: {
-            'astro:build:done': async ({ dir, logger }) => {
+            'astro:build:done': async ({dir, logger}) => {
                 const distDir = fileURLToPath(dir);
                 const htmlFiles = await collectHtmlFiles(distDir);
                 let updatedPages = 0;

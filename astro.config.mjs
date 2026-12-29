@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import starlightDocSearch from '@astrojs/starlight-docsearch';
 import starlightLinksValidator from 'starlight-links-validator';
 import rehypeMermaid from 'rehype-mermaid';
-import { unified } from '@astrojs/markdown-remark';
+import {unified} from '@astrojs/markdown-remark';
 import cspInlineHashes from './src/integrations/csp-inline-hashes.mjs';
 
 export default defineConfig({
@@ -44,8 +44,8 @@ export default defineConfig({
             },
             styleDirective: {
                 resources: [
-                    { resource: "'self'", kind: 'element' },
-                    { resource: "'unsafe-inline'", kind: 'attribute' },
+                    {resource: "'self'", kind: 'element'},
+                    {resource: "'unsafe-inline'", kind: 'attribute'},
                 ],
             },
         },
@@ -146,19 +146,19 @@ export default defineConfig({
                 {
                     label: 'Hlavní nastavení serverů',
                     items: [
-                        { autogenerate: { directory: 'nastaveni' } }
+                        {autogenerate: {directory: 'nastaveni'}}
                     ]
                 },
                 {
                     label: 'Pluginy',
                     items: [
-                        { autogenerate: { directory: 'pluginy' } }
+                        {autogenerate: {directory: 'pluginy'}}
                     ]
                 },
                 {
                     label: 'Správa serverů',
                     items: [
-                        { autogenerate: { directory: 'sprava' } }
+                        {autogenerate: {directory: 'sprava'}}
                     ]
                 }
             ],

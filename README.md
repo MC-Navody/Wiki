@@ -4,7 +4,8 @@
 
 # MN Wiki – Minecraft Návody
 
-**Komplexní česká znalostní báze zaměřená na tvorbu, správu a optimalizaci Minecraft serverů – postavená na Astro a Starlight s vyhledáváním Algolia DocSearch, diagramy Mermaid a automatickou kontrolou odkazů.**
+**Komplexní česká znalostní báze zaměřená na tvorbu, správu a optimalizaci Minecraft serverů – postavená na Astro a
+Starlight s vyhledáváním Algolia DocSearch, diagramy Mermaid a automatickou kontrolou odkazů.**
 
 [![Astro 7](https://img.shields.io/badge/Astro-7-2ECC71?style=for-the-badge&labelColor=1F1F1F)](https://astro.build/)
 [![Starlight](https://img.shields.io/badge/Docs-Starlight-2ECC71?style=for-the-badge&labelColor=1F1F1F)](https://starlight.astro.build/)
@@ -69,7 +70,7 @@
     ```bash
     npm run dev
     ```
-    Wiki poběží na [http://localhost:4321](http://localhost:4321).
+   Wiki poběží na [http://localhost:4321](http://localhost:4321).
 3. *(Volitelně)* Před odesláním změn ověřte typy a produkční build včetně kontroly odkazů:
     ```bash
     npm run check
@@ -80,12 +81,20 @@
 <summary>Produkční build, náhled a CI/CD nasazení</summary>
 
 - **Typová kontrola** (`npm run check`): spustí `astro check` pro kontrolu Astro a TypeScript souborů.
-- **Produkční build** (`npm run build`): sestaví statický web do složky `dist/` a pomocí `starlight-links-validator` ověří platnost interních odkazů.
+- **Produkční build** (`npm run build`): sestaví statický web do složky `dist/` a pomocí `starlight-links-validator`
+  ověří platnost interních odkazů.
 - **Náhled produkčního buildu** (`npm run preview`): spustí lokální náhled vygenerovaných souborů ve složce `dist/`.
-- **CI (GitHub Actions)**: při každém pushi do `main`, Pull Requestu nebo ručně běží [`.github/workflows/ci.yml`](.github/workflows/ci.yml) (Node.js 26, `npm ci --ignore-scripts`, `npm audit --audit-level=high`, Playwright Chromium z cache pro `rehype-mermaid`, `npm run check`, `npm run build` a ověření výstupů).
-- **Kontrola externích odkazů**: každé pondělí (nebo ručně) běží [`.github/workflows/links.yml`](.github/workflows/links.yml) přes `lychee-action`.
-- **Produkční nasazení**: spouští se výhradně ručně přes `workflow_dispatch` z větve `main` pomocí [`.github/workflows/deploy-production.yml`](.github/workflows/deploy-production.yml) (ověření větve `main`, SSH fingerprint `vars.SERVER_SSH_FINGERPRINT`, build na `/var/www/mcnavody.eu` a lokální healthcheck).
-- **Aktualizace závislostí**: týdenní kontrola `github-actions` a `npm` přes [`.github/dependabot.yml`](.github/dependabot.yml).
+- **CI (GitHub Actions)**: při každém pushi do `main`, Pull Requestu nebo ručně běží [
+  `.github/workflows/ci.yml`](.github/workflows/ci.yml) (Node.js 26, `npm ci --ignore-scripts`,
+  `npm audit --audit-level=high`, Playwright Chromium z cache pro `rehype-mermaid`, `npm run check`, `npm run build` a
+  ověření výstupů).
+- **Kontrola externích odkazů**: každé pondělí (nebo ručně) běží [
+  `.github/workflows/links.yml`](.github/workflows/links.yml) přes `lychee-action`.
+- **Produkční nasazení**: spouští se výhradně ručně přes `workflow_dispatch` z větve `main` pomocí [
+  `.github/workflows/deploy-production.yml`](.github/workflows/deploy-production.yml) (ověření větve `main`, SSH
+  fingerprint `vars.SERVER_SSH_FINGERPRINT`, build na `/var/www/mcnavody.eu` a lokální healthcheck).
+- **Aktualizace závislostí**: týdenní kontrola `github-actions` a `npm` přes [
+  `.github/dependabot.yml`](.github/dependabot.yml).
 
 </details>
 
@@ -93,16 +102,19 @@
 
 ## Technologický stack a architektura
 
-Wiki je postavena jako statický web na frameworku **Astro 7** a dokumentačním systému **Starlight** ([`astro.config.mjs`](astro.config.mjs)). Obsah je uložen v kolekcích MDX souborů ([`src/content/docs/`](src/content/docs/)) s definicí schémat v [`src/content.config.ts`](src/content.config.ts) a českou lokalizací vyhledávání v [`src/content/i18n/cs.json`](src/content/i18n/cs.json).
+Wiki je postavena jako statický web na frameworku **Astro 7** a dokumentačním systému **Starlight** ([
+`astro.config.mjs`](astro.config.mjs)). Obsah je uložen v kolekcích MDX souborů ([
+`src/content/docs/`](src/content/docs/)) s definicí schémat v [`src/content.config.ts`](src/content.config.ts) a českou
+lokalizací vyhledávání v [`src/content/i18n/cs.json`](src/content/i18n/cs.json).
 
-| Oblast | Použité technologie a balíčky |
-| --- | --- |
-| **Framework a dokumentace** | Astro 7 (`astro`), Starlight (`@astrojs/starlight`), MDX, `@astrojs/markdown-remark` |
-| **Vyhledávání a validace** | Algolia DocSearch (`@astrojs/starlight-docsearch`) s českým rozhraním ([`cs.json`](src/content/i18n/cs.json)), `starlight-links-validator` |
-| **Diagramy a média** | `rehype-mermaid` + Playwright (build-time SVG s podporou dark/light režimu, nulový klientský Mermaid JS), `sharp` pro optimalizaci obrázků (AVIF) |
-| **Typografie a vzhled** | Lokální variable fonty Plus Jakarta Sans a JetBrains Mono (`@fontsource-variable/*`), vlastní styly ([`src/styles/custom.css`](src/styles/custom.css)) a patička ([`CustomFooter.astro`](src/components/CustomFooter.astro)) |
-| **Typová kontrola a bezpečnost** | TypeScript 6 (`astro/tsconfigs/strict`, [`tsconfig.json`](tsconfig.json)), `@astrojs/check`, nativní Astro 7 `security.csp`, `.npmrc` (`ignore-scripts=true`), [`SECURITY.md`](SECURITY.md), [`security.txt`](public/.well-known/security.txt) |
-| **CI / CD a přesměrování** | GitHub Actions ([`ci.yml`](.github/workflows/ci.yml), [`deploy-production.yml`](.github/workflows/deploy-production.yml), [`links.yml`](.github/workflows/links.yml), [`dependabot.yml`](.github/dependabot.yml)) → ruční SSH deploy z `main`, zachovaná přesměrování `/cs/*` v [`astro.config.mjs`](astro.config.mjs) |
+| Oblast                           | Použité technologie a balíčky                                                                                                                                                                                                                                                                                          |
+|----------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Framework a dokumentace**      | Astro 7 (`astro`), Starlight (`@astrojs/starlight`), MDX, `@astrojs/markdown-remark`                                                                                                                                                                                                                                   |
+| **Vyhledávání a validace**       | Algolia DocSearch (`@astrojs/starlight-docsearch`) s českým rozhraním ([`cs.json`](src/content/i18n/cs.json)), `starlight-links-validator`                                                                                                                                                                             |
+| **Diagramy a média**             | `rehype-mermaid` + Playwright (build-time SVG s podporou dark/light režimu, nulový klientský Mermaid JS), `sharp` pro optimalizaci obrázků (AVIF)                                                                                                                                                                      |
+| **Typografie a vzhled**          | Lokální variable fonty Plus Jakarta Sans a JetBrains Mono (`@fontsource-variable/*`), vlastní styly ([`src/styles/custom.css`](src/styles/custom.css)) a patička ([`CustomFooter.astro`](src/components/CustomFooter.astro))                                                                                           |
+| **Typová kontrola a bezpečnost** | TypeScript 6 (`astro/tsconfigs/strict`, [`tsconfig.json`](tsconfig.json)), `@astrojs/check`, nativní Astro 7 `security.csp`, `.npmrc` (`ignore-scripts=true`), [`SECURITY.md`](SECURITY.md), [`security.txt`](public/.well-known/security.txt)                                                                         |
+| **CI / CD a přesměrování**       | GitHub Actions ([`ci.yml`](.github/workflows/ci.yml), [`deploy-production.yml`](.github/workflows/deploy-production.yml), [`links.yml`](.github/workflows/links.yml), [`dependabot.yml`](.github/dependabot.yml)) → ruční SSH deploy z `main`, zachovaná přesměrování `/cs/*` v [`astro.config.mjs`](astro.config.mjs) |
 
 ---
 
@@ -111,7 +123,8 @@ Wiki je postavena jako statický web na frameworku **Astro 7** a dokumentačním
 <details>
 <summary>Jak přispět a přidat nový návod</summary>
 
-1. Vytvořte nový `.mdx` soubor v odpovídající složce v [`src/content/docs/`](src/content/docs/) (`nastaveni/`, `pluginy/` nebo `sprava/` – položky v postranním menu se z těchto složek generují automaticky).
+1. Vytvořte nový `.mdx` soubor v odpovídající složce v [`src/content/docs/`](src/content/docs/) (`nastaveni/`,
+   `pluginy/` nebo `sprava/` – položky v postranním menu se z těchto složek generují automaticky).
 2. Přidejte povinný frontmatter na začátek souboru:
     ```markdown
     ---
@@ -119,39 +132,41 @@ Wiki je postavena jako statický web na frameworku **Astro 7** a dokumentačním
     description: Krátký popisek toho, co návod obsahuje
     ---
     ```
-3. Pro přehledné formátování využívejte vestavěné komponenty Starlightu (`<Steps>`, `<FileTree>`, `<Tabs>` / `<TabItem>`, `<CardGrid>` / `<LinkCard>`, `<Aside>`), případně bloky ```` ```mermaid ```` pro diagramy.
+3. Pro přehledné formátování využívejte vestavěné komponenty Starlightu (`<Steps>`, `<FileTree>`, `<Tabs>` /
+   `<TabItem>`, `<CardGrid>` / `<LinkCard>`, `<Aside>`), případně bloky ```` ```mermaid ```` pro diagramy.
 4. Před otevřením Pull Requestu ověřte, že projekt bez chyb projde typovou kontrolou i validací odkazů:
     ```bash
     npm run check
     npm run build
     ```
 
-*(Stávající stránky lze upravit i přímo přes odkaz **Upravit tuto stránku** na webu [mcnavody.eu](https://mcnavody.eu/).)*
+*(Stávající stránky lze upravit i přímo přes odkaz **Upravit tuto stránku** na
+webu [mcnavody.eu](https://mcnavody.eu/).)*
 
 </details>
 
 <details>
 <summary>Přehled sekcí a stránek wiki</summary>
 
-| Sekce / složka | Popis obsahu |
-| --- | --- |
-| [`src/content/docs/nastaveni/`](src/content/docs/nastaveni/) | Hlavní nastavení serverů – herní jádra, proxy sítě, optimalizace, Java verze a flagy, updatování, podpora Bedrocku a ikona serveru |
-| [`src/content/docs/pluginy/`](src/content/docs/pluginy/) | Pluginy a rozšíření – doporučené a prémiové pluginy, LuckPerms, autentizace, skiny, podpora jiných verzí, MOTD, předgenerace světa, vlastní svět, Dynmapa, Voice Chat, Discord a synchronizace příkazů |
-| [`src/content/docs/sprava/`](src/content/docs/sprava/) | Správa serverů – výběr hostingu, připojení přes SFTP/FTP a nastavení vlastní domény / DNS |
-| Kořenové stránky ([`src/content/docs/`](src/content/docs/)) | Hlavní rozcestník ([`index.mdx`](src/content/docs/index.mdx)), [`uvod.mdx`](src/content/docs/uvod.mdx), rozcestník odkazů ([`linky.mdx`](src/content/docs/linky.mdx)), [`GDPR.mdx`](src/content/docs/GDPR.mdx) a vlastní stránka [`404.mdx`](src/content/docs/404.mdx) |
+| Sekce / složka                                               | Popis obsahu                                                                                                                                                                                                                                                           |
+|--------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| [`src/content/docs/nastaveni/`](src/content/docs/nastaveni/) | Hlavní nastavení serverů – herní jádra, proxy sítě, optimalizace, Java verze a flagy, updatování, podpora Bedrocku a ikona serveru                                                                                                                                     |
+| [`src/content/docs/pluginy/`](src/content/docs/pluginy/)     | Pluginy a rozšíření – doporučené a prémiové pluginy, LuckPerms, autentizace, skiny, podpora jiných verzí, MOTD, předgenerace světa, vlastní svět, Dynmapa, Voice Chat, Discord a synchronizace příkazů                                                                 |
+| [`src/content/docs/sprava/`](src/content/docs/sprava/)       | Správa serverů – výběr hostingu, připojení přes SFTP/FTP a nastavení vlastní domény / DNS                                                                                                                                                                              |
+| Kořenové stránky ([`src/content/docs/`](src/content/docs/))  | Hlavní rozcestník ([`index.mdx`](src/content/docs/index.mdx)), [`uvod.mdx`](src/content/docs/uvod.mdx), rozcestník odkazů ([`linky.mdx`](src/content/docs/linky.mdx)), [`GDPR.mdx`](src/content/docs/GDPR.mdx) a vlastní stránka [`404.mdx`](src/content/docs/404.mdx) |
 
 </details>
 
 <details>
 <summary>NPM skripty a struktura projektu</summary>
 
-| Příkaz | Popis |
-| --- | --- |
-| `npm run dev` / `npm start` | Spustí lokální vývojový server Astro na `http://localhost:4321` |
-| `npm run check` | Spustí `astro check` pro typovou kontrolu Astro a TypeScript souborů |
-| `npm run build` | Sestaví produkční statický web do `dist/` a ověří platnost interních odkazů |
-| `npm run preview` | Spustí lokální náhled sestaveného produkčního buildu |
-| `npm run astro` | Přímý přístup k Astro CLI (např. `npm run astro -- --help`) |
+| Příkaz                      | Popis                                                                       |
+|-----------------------------|-----------------------------------------------------------------------------|
+| `npm run dev` / `npm start` | Spustí lokální vývojový server Astro na `http://localhost:4321`             |
+| `npm run check`             | Spustí `astro check` pro typovou kontrolu Astro a TypeScript souborů        |
+| `npm run build`             | Sestaví produkční statický web do `dist/` a ověří platnost interních odkazů |
+| `npm run preview`           | Spustí lokální náhled sestaveného produkčního buildu                        |
+| `npm run astro`             | Přímý přístup k Astro CLI (např. `npm run astro -- --help`)                 |
 
 ```text
 wiki/
@@ -182,5 +197,9 @@ wiki/
 
 ## Licence a provozovatel
 
-- **Provozovatel**: [MC Návody](https://mcnavody.eu/) – komunitní wiki pro Minecraft servery ([Pastebin](https://log.mcnavody.eu/), [Discord](https://discord.mcnavody.eu/), [Ko-fi](https://ko-fi.com/mcnavody), [Status služeb](https://status.bbhost.cz/status/mcnavody), [GDPR](https://mcnavody.eu/gdpr/))
-- **Licence**: Obsah projektu je licencován pod [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE) – obsah můžete sdílet a upravovat, musíte však uvést původního autora, nesmíte jej využít komerčně a musíte zachovat stejnou licenci.
+- **Provozovatel**: [MC Návody](https://mcnavody.eu/) – komunitní wiki pro Minecraft servery
+  ([Pastebin](https://log.mcnavody.eu/), [Discord](https://discord.mcnavody.eu/), [Ko-fi](https://ko-fi.com/mcnavody), [Status služeb](https://status.bbhost.cz/status/mcnavody), [GDPR](https://mcnavody.eu/gdpr/))
+- **Licence**: Obsah projektu je licencován
+  pod [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](LICENSE) – obsah
+  můžete sdílet a upravovat, musíte však uvést původního autora, nesmíte jej využít komerčně a musíte zachovat stejnou
+  licenci.

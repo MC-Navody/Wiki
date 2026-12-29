@@ -3,16 +3,18 @@ title: Java flagy
 description: Doporučené Java flagy (startovací argumenty) pro Minecraft servery.
 ---
 
-
 import {CardGrid, LinkCard, TabItem, Tabs} from '@astrojs/starlight/components';
 
-Jak většina z vás určitě ví, Minecraft používá **Java Flagy** (startovací argumenty). Díky nim Java pozná, jaký má mít server výkon, jak se má chovat při čištění paměti (Garbage Collection) a kolik RAM může využít.
+Jak většina z vás určitě ví, Minecraft používá **Java Flagy** (startovací argumenty). Díky nim Java pozná,
+jaký má mít server výkon, jak se má chovat při čištění paměti (Garbage Collection) a kolik RAM může využít.
 
-Volba správných flagů je **kriticky důležitá**. Špatné nastavení může způsobovat záseky (lagy) při ukládání světa nebo při čištění paměti, i když máš výkonný hardware.
+Volba správných flagů je **kriticky důležitá**. Špatné nastavení může způsobovat záseky (lagy)
+při ukládání světa nebo při čištění paměti, i když máš výkonný hardware.
 
 ## Generátor flagů (Doporučeno)
 
-Místo složitého kopírování a upravování čísel ti doporučuji použít ověřený generátor. Ten za tebe vypočítá ideální hodnoty podle tvé paměti RAM a typu serveru.
+Místo složitého kopírování a upravování čísel ti doporučuji použít ověřený generátor.
+Ten za tebe vypočítá ideální hodnoty podle tvé paměti RAM a typu serveru.
 
 <CardGrid>
     <LinkCard title="Flags.sh" description="Generátor startovacích argumentů pro Paper, Velocity a další."
@@ -23,13 +25,16 @@ Místo složitého kopírování a upravování čísel ti doporučuji použít 
 
 ## Ruční nastavení (Aikar's Flags)
 
-Pokud si chceš flagy nastavit sám, vycházíme z legendárních **Aikar's Flags**, které jsou v komunitě standardem pro stabilitu a výkon.
+Pokud si chceš flagy nastavit sám, vycházíme z legendárních **Aikar's Flags**,
+které jsou v komunitě standardem pro stabilitu a výkon.
 
 ### 1. Nastavení RAM (Xms a Xmx)
 
 Nejdůležitější jsou parametry `-Xms` (startovní RAM) a `-Xmx` (maximální RAM).
-* **Pravidlo:** Obě hodnoty nastav vždy na **stejné číslo**. Zabráníš tím zbytečným operacím při změně velikosti paměti za běhu.
-* **Pterodactyl / Docker:** Pokud máš server na hostingu v kontejneru (např. máš zaplaceno 10 GB RAM), **nikdy nenastavuj Xmx na 100 %**. Java potřebuje extra místo pro svá vlákna (Overhead).
+* **Pravidlo:** Obě hodnoty nastav vždy na **stejné číslo**.
+Zabráníš tím zbytečným operacím při změně velikosti paměti za běhu.
+* **Pterodactyl / Docker:** Pokud máš server na hostingu v kontejneru (např. máš zaplaceno 10 GB RAM)
+, **nikdy nenastavuj Xmx na 100 %**. Java potřebuje extra místo pro svá vlákna (Overhead).
 
 :::caution[Kolik RAM nastavit?]
 Doporučuji nastavit `Xmx` a `Xms` na cca **85-90 %** celkové kapacity, kterou máš k dispozici.
@@ -44,9 +49,9 @@ Vyber si typ serveru, který používáš:
 <Tabs>
     <TabItem label="📄 Paper / Purpur (G1GC - Aikar)">
         Standardní Aikarovy flagy. Ideální pro drtivou většinu serverů do **12 GB RAM** (Paper, Purpur, Leaf).
-        *Nezapomeň změnit hodnotu RAM (první dva argumenty) podle potřeby.*
+    *Nezapomeň změnit hodnotu RAM (první dva argumenty) podle potřeby.*
 
-        *Tip pro Javu 25:* Pro další úsporu paměti můžeš volitelně přidat flag `-XX:+UseCompactObjectHeaders`.
+    *Tip pro Javu 25:* Pro další úsporu paměti můžeš volitelně přidat flag `-XX:+UseCompactObjectHeaders`.
 
         ```bash
         java -Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar server.jar --nogui
@@ -65,9 +70,11 @@ Vyber si typ serveru, který používáš:
     </TabItem>
 
     <TabItem label="⚡ ZGC (Java 25, 12+ GB RAM)">
-        Pro velké servery s **12–16+ GB RAM** a dostatkem CPU jader může být **Generational ZGC** lepší než G1GC – nabízí téměř neznatelné pauzy (pod 1 ms) a mnohem kratší startovací příkaz.
+        Pro velké servery s **12–16+ GB** a dostatkem CPU jader může být **Generational ZGC** lepší než G1GC – nabízí
+        téměř neznatelné pauzy (pod 1 ms) a mnohem kratší startovací příkaz.
 
-        *Pozor:* Na **Javě 25** je generační režim součástí `-XX:+UseZGC` nativně. **Nepřidávej** starý flag `-XX:+ZGenerational` z Javy 21, jinak může vyvolat varování nebo pád při startu!
+        *Pozor:* Na **Javě 25** je generační režim součástí `-XX:+UseZGC` nativně. **Nepřidávej** starý
+        flag `-XX:+ZGenerational` z Javy 21, jinak může vyvolat varování nebo pád při!
 
         ```bash
         java -Xms14G -Xmx14G -XX:+UseZGC -XX:+AlwaysPreTouch -XX:+DisableExplicitGC -jar server.jar --nogui
@@ -75,7 +82,8 @@ Vyber si typ serveru, který používáš:
     </TabItem>
 
     <TabItem label="🚀 Velocity Proxy">
-        Proxy server (**Velocity 4.x** na **Javě 25**) funguje jinak než herní server, nepotřebuje tolik RAM a má jiné chování Garbage Collectoru.
+        Proxy
+        server (**Velocity 4.x** na **Javě 25**) funguje jinak než herní server, nepotřebuje tolik RAM a má jiné chování Garbage Collectoru.
 
         ```bash
         java -Xms1G -Xmx1G -XX:+UseG1GC -XX:G1HeapRegionSize=4M -XX:+UnlockExperimentalVMOptions -XX:+ParallelRefProcEnabled -XX:+AlwaysPreTouch -XX:MaxInlineLevel=15 -jar velocity.jar
@@ -86,12 +94,18 @@ Vyber si typ serveru, který používáš:
 ## Časté problémy
 
 ### Pterodactyl a Pelican (AlwaysPreTouch)
-Pokud používáš hosting s panelem **Pterodactyl** nebo **Pelican** (běží v Dockeru), pravděpodobně **nebudeš moci použít** flag `-XX:+AlwaysPreTouch`.
-* **Problém:** Tento flag nutí Javu při startu "osahat" a vynulovat celou přidělenou RAM. V kontejnerovém prostředí to může trvat dlouho, nebo to systém vyhodnotí jako zaseknutí a server zabije (Kill).
-* **Řešení:** Pokud se server po přidání flagů restartuje nebo padá při startu, **odeber** z příkazu část `-XX:+AlwaysPreTouch`.
+Pokud používáš hosting s panelem **Pterodactyl** nebo **Pelican** (běží v Dockeru),
+pravděpodobně **nebudeš moci použít** flag `-XX:+AlwaysPreTouch`.
+* **Problém:** Tento flag nutí Javu při startu "osahat" a vynulovat celou přidělenou RAM.
+V kontejnerovém prostředí to může trvat dlouho, nebo to systém vyhodnotí jako zaseknutí a server zabije (Kill).
+* **Řešení:** Pokud se server po přidání flagů restartuje nebo padá při startu, **odeber**
+z příkazu část `-XX:+AlwaysPreTouch`.
 
 ### Generational ZGC (Java 25)
-V Javě 25 je generační režim **ZGC** plně vyzrálý a aktivní přímo pod flagem `-XX:+UseZGC` (**nepoužívej** starý flag `-XX:+ZGenerational` z Javy 21).
-* Pro servery s **velkou RAM (12–16+ GB)** a moderním vícejádrovým procesorem může být ZGC lepší než G1GC (minimální pauzy při čištění paměti).
-* Pro běžné servery (**do 12 GB RAM**) je **G1GC (Aikar)** stále stabilnější a šetrnější k CPU. Pokud chceš na Javě 25 snížit spotřebu paměti u G1GC, můžeš vyzkoušet flag `-XX:+UseCompactObjectHeaders`.
+V Javě 25 je generační režim **ZGC** plně vyzrálý a aktivní přímo pod flagem `-XX:+UseZGC` (**nepoužívej**
+starý flag `-XX:+ZGenerational` z Javy 21).
+* Pro servery s **velkou RAM (12–16+ GB)** a moderním vícejádrovým procesorem může být ZGC lepší než G1GC (
+minimální pauzy při čištění paměti).
+* Pro běžné servery (**do 12 GB RAM**) je **G1GC (Aikar)** stále stabilnější a šetrnější k CPU.
+Pokud chceš na Javě 25 snížit spotřebu paměti u G1GC, můžeš vyzkoušet flag `-XX:+UseCompactObjectHeaders`.
 * Po změně flagů vždy zkontroluj výkon pomocí profileru **Spark**.

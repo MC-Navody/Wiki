@@ -3,18 +3,22 @@ title: Připojení k souborům (SFTP/FTP)
 description: Jak spravovat soubory serveru efektivně pomocí klienta (WinSCP/FileZilla).
 ---
 
-import { Steps, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import {CardGrid, LinkCard, Steps} from '@astrojs/starlight/components';
 
 Každý herní panel má v sobě zabudovaného **Správce souborů**.
 
-Ten je skvělý na rychlé úpravy konfigurace nebo nahrání jednoho malého pluginu. Pokud však potřebuješ nahrát celou mapu, stáhnout zálohu nebo spravovat velké množství souborů, webový prohlížeč na to nestačí. Pro tyto účely potřebuješ **SFTP/FTP klienta**.
+Ten je skvělý na rychlé úpravy konfigurace nebo nahrání jednoho malého pluginu. Pokud však potřebuješ nahrát celou mapu,
+stáhnout zálohu nebo spravovat velké množství souborů, webový prohlížeč na to nestačí.
+Pro tyto účely potřebuješ **SFTP/FTP klienta**.
 
 ## Rozdíl mezi SFTP a FTP
 
-Hostingy mohou podporovat jeden nebo oba tyto protokoly. Z uživatelského pohledu fungují stejně, liší se hlavně v bezpečnosti a použitém portu.
+Hostingy mohou podporovat jeden nebo oba tyto protokoly. Z uživatelského pohledu fungují stejně,
+liší se hlavně v bezpečnosti a použitém portu.
 
 * **SFTP (Secure):** Modernější, bezpečnější, data jsou šifrována. Většina herních hostingů běží na portu **2022**.
-* **FTP:** Starší nešifrovaný protokol, který přenáší hesla i soubory v otevřeném textu (plaintext). Obvykle běží na portu **21** – kdykoli hosting podporuje **SFTP**, vždy jej upřednostni před FTP.
+* **FTP:** Starší nešifrovaný protokol, který přenáší hesla i soubory v otevřeném textu (plaintext).
+Obvykle běží na portu **21** – kdykoli hosting podporuje **SFTP**, vždy jej upřednostni před FTP.
 
 ## Výběr klienta
 
@@ -31,7 +35,8 @@ Doporučujeme jeden z těchto programů. Oba podporují SFTP i FTP a jsou zdarma
 
 ## Kde najdu přihlašovací údaje?
 
-Údaje pro připojení se liší od těch, kterými se přihlašuješ do panelu. Většinou je najdeš v sekci **Settings** (Nastavení) pod názvem **SFTP Details**.
+Údaje pro připojení se liší od těch, kterými se přihlašuješ do panelu. Většinou je najdeš v sekci **Settings** (
+Nastavení) pod názvem **SFTP Details**.
 
 Hledej tyto údaje:
 1.  **Server Address (Host):** Adresa serveru (např. `node1.hosting.cz` nebo IP adresa).
@@ -49,7 +54,7 @@ Heslo je ve většině případů **shodné s heslem**, kterým se přihlašuje�
 
     2. Otevři program. Vyskočí na tebe okno pro nové připojení.
 
-    3. Vyplň údaje podle svého hostingu:
+    3. Vyplň údaje podle svého:
         * **Přenosový protokol:** Zvol `SFTP` (pokud hosting nepodporuje, zkus `FTP`).
         * **Hostitel:** Adresa tvého node (bez `sftp://`).
         * **Port:** Číslo portu z panelu.
@@ -61,4 +66,5 @@ Heslo je ve většině případů **shodné s heslem**, kterým se přihlašuje�
     5. Pokud se připojuješ poprvé přes SFTP, vyskočí ověření klíče serveru. Klikni na **Ano** (Důvěřovat).
 </Steps>
 
-Nyní vidíš v levém okně soubory ve svém počítači a v pravém okně soubory na serveru. Soubory můžeš jednoduše přetahovat myší tam a zpět.
+Nyní vidíš v levém okně soubory ve svém počítači a v pravém okně soubory na serveru.
+Soubory můžeš jednoduše přetahovat myší tam a zpět.

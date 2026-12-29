@@ -4,7 +4,8 @@ Děkujeme, že nám pomáháte udržovat **MC Návody Wiki** (`https://mcnavody.
 
 ## Nahlášení zranitelnosti
 
-Pokud jste objevili bezpečnostní chybu v tomto repozitáři, v konfiguraci CI/CD nebo na webu `mcnavody.eu`, **neotevírejte prosím veřejné Issue**.
+Pokud jste objevili bezpečnostní chybu v tomto repozitáři, v konfiguraci CI/CD nebo na webu `mcnavody.eu`,
+**neotevírejte prosím veřejné Issue**.
 
 Pošlete nám popis problému soukromě na e-mail:
 
@@ -15,10 +16,12 @@ Na vaše hlášení se pokusíme odpovědět co nejdříve a domluvíme se na be
 
 ## Podporované verze
 
-Tento projekt je statická dokumentační wiki nasazovaná z větve `main`. Bezpečnostní opravy se aplikují výhradně na aktuální stav větve `main`.
+Tento projekt je statická dokumentační wiki nasazovaná z větve `main`. Bezpečnostní opravy se aplikují výhradně na
+aktuální stav větve `main`.
 
 ---
 
 ## English note
 
-Please report security vulnerabilities privately via email to **`podpora@mcnavody.eu`** instead of opening a public GitHub issue. Only the latest state of the `main` branch is supported.
+Please report security vulnerabilities privately via email to **`podpora@mcnavody.eu`** instead of opening a public
+GitHub issue. Only the latest state of the `main` branch is supported.

@@ -3,17 +3,19 @@ title: Oprávnění
 description: Kompletní průvodce správou oprávnění (permissions).
 ---
 
+import {FileTree, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
-import {Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
-
-LuckPerms je bezesporu nejlepší a nejpoužívanější plugin na správu oprávnění (permissions). Jedná se o základní kámen každého serveru.
+LuckPerms je bezesporu nejlepší a nejpoužívanější plugin na správu oprávnění (permissions).
+Jedná se o základní kámen každého serveru.
 
 **Co jsou to permisse?**
-Permisse (oprávnění) určují, co hráč může a nemůže dělat. Většinou mají formát `plugin.akce` (např. `essentials.fly`). Pokud hráč tuto permissi má, může létat. Pokud ne, server mu napíše "You do not have permission".
+Permisse (oprávnění) určují, co hráč může a nemůže dělat. Většinou mají formát `plugin.akce` (např. `essentials.fly`).
+Pokud hráč tuto permissi má, může létat. Pokud ne, server mu napíše "You do not have permission".
 
 ## 1. Instalace
 
-LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric...). Vyber si variantu podle toho, jaký máš server.
+LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric...). Vyber si variantu podle toho,
+jaký máš server.
 
 <Tabs>
     <TabItem label="📜 Spigot / Paper (Jeden server)">
@@ -21,7 +23,8 @@ LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric..
 
         <Steps>
             1. Stáhni **LuckPerms** (Bukkit) z [oficiálního webu](https://luckperms.net/download).
-            2. Stáhni plugin **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** (aktivně udržovaný a zpětně kompatibilní nástupce Vaultu s podporou 26.4 a Folie – propojuje LuckPerms s chatem a ekonomikou).
+            2. Stáhni plugin
+               **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** (aktivně udržovaný a zpětně kompatibilní nástupce Vaultu s podporou 26.4 a Folie – propojuje LuckPerms s chatem a ekonomikou).
             3. Oba soubory nahraj do složky `/plugins/`.
             4. Restartuj server.
         </Steps>
@@ -39,8 +42,10 @@ LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric..
 
             2. **Instalace na Backend servery (Survival, Lobby...)**
                 * Stáhni LuckPerms pro **Bukkit** z [oficiálního webu](https://luckperms.net/download).
-                * Stáhni plugin **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** (moderní náhrada původního Vaultu).
-                * Nahraj **oba** pluginy do složky `/plugins/` na **každém herním serveru** (Lobby, Survival, Skyblock...).
+                * Stáhni plugin
+                  **[VaultUnlocked](https://modrinth.com/plugin/vaultunlocked)** (moderní náhrada původního Vaultu).
+                * Nahraj **oba** pluginy do složky `/plugins/` na **každém herním serveru** (Lobby, Survival,
+                  Skyblock...).
                 * *Toto slouží pro prefixy v chatu, barvičky v tablistu a práva k herním příkazům.*
 
             3. **Restart**
@@ -56,7 +61,8 @@ LuckPerms funguje na všech platformách (Bukkit, BungeeCord, Velocity, Fabric..
 Způsob ukládání dat je klíčový. Máš dvě možnosti:
 
 ### A) H2 (Jeden server)
-Pokud máš jen **jeden server** a neplánuješ síť, nemusíš nic nastavovat. LuckPerms v základu používá rychlou lokální databázi H2 (soubor).
+Pokud máš jen **jeden server** a neplánuješ síť, nemusíš nic nastavovat.
+LuckPerms v základu používá rychlou lokální databázi H2 (soubor).
 
 ### B) MySQL / MariaDB (Síť serverů)
 Pokud máš síť serverů a chceš, aby měl hráč VIP a prefix všude, **musíš všechny servery napojit na stejnou databázi**.
@@ -67,9 +73,9 @@ Tento postup proveď na **všech serverech** (Proxy, Lobby, Survival...):
     1. Otevři `plugins/LuckPerms/config.yml`.
 
         <FileTree>
-        - plugins/
-          - LuckPerms/
-            - **config.yml**
+            - plugins/
+              - LuckPerms/
+                - **config.yml**
         </FileTree>
 
     2. Změň typ úložiště na MySQL (nebo MariaDB):
@@ -86,17 +92,17 @@ Tento postup proveď na **všech serverech** (Proxy, Lobby, Survival...):
           password: "mojeheslo"
         ```
 
-    4. **Důležité: Pojmenování serverů**
-        Aby plugin věděl, pro jaký server oprávnění platí, musíš každému serveru nastavit unikátní jméno.
-        * Na Proxy nastav: `server: proxy`
-        * Na Lobby nastav: `server: lobby`
-        * Na Survivalu nastav: `server: survival`
+    4. **Důležité: Pojmenování**
+       Aby plugin věděl, pro jaký server oprávnění platí, musíš každému serveru nastavit unikátní jméno.
+        * Na Proxy: `server: proxy`
+        * Na Lobby: `server: lobby`
+        * Na Survivalu: `server: survival`
 
         *Hledej řádek `server: global` (nebo `server: proxy` u velocity verze) a přepiš ho.*
 
     5. **Synchronizace (Messaging Service)**
-        Aby se změna (např. přidání VIP) projevila hned na všech serverech, nastav typ komunikace.
-        Hledej řádek `messaging-service` a změň `auto` na `sql`:
+       Aby se změna (např. přidání) projevila hned na všech serverech, nastav typ komunikace.
+       Hledej řádek `messaging-service` a změň `auto` na `sql`:
         ```yaml
         messaging-service: sql
         ```
@@ -109,13 +115,13 @@ Tento postup proveď na **všech serverech** (Proxy, Lobby, Survival...):
 LuckPerms má úžasný webový editor. Nemusíš si pamatovat desítky příkazů.
 
 <Steps>
-    1. Jdi na server a napiš příkaz:
+    1. Jdi na server a napiš:
         ```bash
         /lp editor
         ```
         *(Tento příkaz vygeneruje unikátní odkaz. Klikni na něj.)*
 
-    2. Otevře se ti webové rozhraní. Zde můžeš:
+    2. Otevře se ti webové rozhraní. Zde:
         * Vytvářet skupiny (Groups).
         * Přidávat permisse.
         * Nastavovat prefixy (hodnosti v chatu).

@@ -3,16 +3,18 @@ title: Proxy Servery
 description: Jak propojit více serverů pomocí Velocity nebo BungeeCord.
 ---
 
+import {CardGrid, FileTree, LinkCard, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
-import {CardGrid, LinkCard, Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
-
-Proxy server je speciální typ serveru, který slouží jako "brána". Umožňuje propojit více Minecraft serverů (Lobby, Survival, Skyblock) do jedné sítě, takže se hráči mohou mezi nimi přepínat příkazem `/server` nebo přes portály, aniž by se museli odpojovat.
+Proxy server je speciální typ serveru, který slouží jako "brána". Umožňuje propojit více Minecraft serverů (Lobby,
+Survival, Skyblock) do jedné sítě, takže se hráči mohou mezi nimi přepínat příkazem `/server` nebo přes portály,
+aniž by se museli odpojovat.
 
 ```mermaid
-graph TD;
-    Hrac-->Velocity;
-    Velocity-->Lobby;
-    Velocity-->Survival;
+graph TD
+;
+    Hrac --> Velocity;
+    Velocity --> Lobby;
+    Velocity --> Survival;
 ```
 
 ## Výběr Proxy softwaru
@@ -25,11 +27,13 @@ Doba pokročila a staré řešení už nestačí. Zde je přehled dostupných mo
               href="https://papermc.io/downloads/velocity" target="_blank" rel="noopener noreferrer" icon="rocket"/>
     <LinkCard title="BungeeCord"
               description="Zastaralá legenda. Méně bezpečná a náročnější na výkon. Používej pouze pokud musíš."
-              href="https://github.com/SpigotMC/BungeeCord/releases" target="_blank" rel="noopener noreferrer" icon="warning"/>
+              href="https://github.com/SpigotMC/BungeeCord/releases" target="_blank" rel="noopener noreferrer"
+              icon="warning"/>
 </CardGrid>
 
 :::danger[Nepoužívej mrtvé projekty]
-Projekt **Waterfall** je oficiálně ukončený (End of Life) a nedostává žádné aktualizace. Nepoužívej ho, neobsahuje bezpečnostní záplaty. Pokud hledáš náhradu za Waterfall, přejdi na **Velocity**.
+Projekt **Waterfall** je oficiálně ukončený (End of Life) a nedostává žádné aktualizace. Nepoužívej ho,
+neobsahuje bezpečnostní záplaty. Pokud hledáš náhradu za Waterfall, přejdi na **Velocity**.
 :::
 
 ## Hardwarové požadavky
@@ -47,22 +51,24 @@ Vyber si software, který chceš použít.
 
 <Tabs>
     <TabItem label="🚀 Velocity (Doporučeno)">
-        **Velocity 4.x** má přímou podporu pro Paper, Sponge, Fabric, NeoForge i Forge (1.7.2 – 26.4.1). Používá **Modern Forwarding**, což
+    **Velocity 4.x** má přímou podporu pro Paper, Sponge, Fabric, NeoForge i Forge (1.7.2 – 26.4.1).
+        Používá **Modern Forwarding**, což
         je bezpečnější a rychlejší než starý Bungee protokol.
 
         <Steps>
 
             1. **Stažení a Příprava**
 
-                Stáhni nejnovější [Velocity](https://papermc.io/downloads/velocity). Ujisti se, že máš nainstalovanou **Javu 25** – moderní **Velocity 4.x** na starší Javě nenastartuje.
+                Stáhni nejnovější [Velocity](https://papermc.io/downloads/velocity). Ujisti se, že máš
+                nainstalovanou **Javu 25** – moderní **Velocity 4.x** na starší Javě nenastartuje.
                 Nahraj soubor `velocity.jar` na server a spusť ho.
 
             2. **Nastavení Proxy (velocity.toml)**
 
-                Po prvním startu se vytvoří soubor `velocity.toml`. Otevři ho a uprav:
+                Po prvním startu se vytvoří soubor `velocity.toml`. Otevři ho a:
 
                 <FileTree>
-                - **velocity.toml**
+                    - **velocity.toml**
                 </FileTree>
 
                 ```toml
@@ -84,10 +90,10 @@ Vyber si software, který chceš použít.
                 forwarding-secret-file = "forwarding.secret"
                 ```
 
-                *Soubor `forwarding.secret` se vygeneruje automaticky. Jeho obsah budeš potřebovat.*
+                *Soubor `forwarding.secret` se vygeneruje automaticky. Jeho obsah budeš*
 
                 <FileTree>
-                - **forwarding.secret**
+                    - **forwarding.secret**
                 </FileTree>
 
             3. **Nastavení Backend serverů (Paper)**
@@ -97,7 +103,7 @@ Vyber si software, který chceš použít.
                 **A. server.properties**
 
                 <FileTree>
-                - **server.properties**
+                    - **server.properties**
                 </FileTree>
 
                 ```properties
@@ -105,11 +111,11 @@ Vyber si software, který chceš použít.
                 ```
 
                 **B. config/paper-global.yml**
-                Najdi sekci `proxies` a nastav ji pro Velocity:
+                Najdi sekci `proxies` a nastav ji pro:
 
                 <FileTree>
-                - config/
-                  - **paper-global.yml**
+                    - config/
+                      - **paper-global.yml**
                 </FileTree>
 
                 ```yaml
@@ -127,7 +133,7 @@ Vyber si software, který chceš použít.
 
         </Steps>
 
-        **Startovací příkaz pro Velocity:**
+    **Startovací příkaz pro Velocity:**
         ```bash
         java -Xms1G -Xmx1G -XX:+UseG1GC -XX:G1HeapRegionSize=4M -XX:+UnlockExperimentalVMOptions
         -XX:+ParallelRefProcEnabled -XX:MaxInlineLevel=15 -jar velocity.jar
@@ -142,12 +148,13 @@ Vyber si software, který chceš použít.
         <Steps>
 
             1. **Instalace**
-                Stáhni [BungeeCord](https://github.com/SpigotMC/BungeeCord/releases) a spusť ho. Aktuální buildy vyžadují minimálně **Javu 21** (pro sítě s MC 26.x doporučujeme rovnou **Javu 25**).
+               Stáhni [BungeeCord](https://github.com/SpigotMC/BungeeCord/releases) a spusť ho. Aktuální buildy vyžadují
+               minimálně **Javu 21** (pro sítě s MC 26.x doporučujeme rovnou **Javu 25**).
             2. **Nastavení Proxy (config.yml)**
-                Otevři `config.yml` a nastav:
+               Otevři `config.yml` a:
 
                 <FileTree>
-                - **config.yml**
+                    - **config.yml**
                 </FileTree>
 
                 ```yaml
@@ -170,11 +177,11 @@ Vyber si software, který chceš použít.
 
 
             3. **Nastavení Backend serverů**
-                Na každém herním serveru uprav:
-                **A. server.properties**
+               Na každém herním serveru:
+               **A. server.properties**
 
                 <FileTree>
-                - **server.properties**
+                    - **server.properties**
                 </FileTree>
 
                 ```properties
@@ -186,7 +193,7 @@ Vyber si software, který chceš použít.
                 **B. spigot.yml**
 
                 <FileTree>
-                - **spigot.yml**
+                    - **spigot.yml**
                 </FileTree>
 
                 ```yaml
@@ -196,10 +203,12 @@ Vyber si software, který chceš použít.
 
 
             4. **Zabezpečení (BungeeGuard)**
-                Samotný BungeeCord je **nebezpečný**, protože kdokoli, kdo zná port tvého Survival serveru, se na něj může
-                připojit přímo a obejít přihlášení.
-                * Nainstaluj plugin **[BungeeGuard](https://www.spigotmc.org/resources/bungeeguard.79601/)** na Proxy i na
-                všechny herní servery.
+               Samotný BungeeCord je **nebezpečný**, protože kdokoli, kdo zná port tvého Survival serveru, se na něj
+               může
+               připojit přímo a obejít přihlášení.
+                * Nainstaluj plugin **[BungeeGuard](https://www.spigotmc.org/resources/bungeeguard.79601/)** na Proxy i
+                  na
+                  všechny herní servery.
                 * Nastav token v `config.yml` (BungeeGuard) tak, aby byl shodný na proxy i serverech.
 
 
@@ -210,7 +219,8 @@ Vyber si software, který chceš použít.
 ## Firewall (Maximální bezpečnost)
 
 I když nastavíš `forwarding secret` nebo BungeeGuard, nejlepší ochranou je **Firewall**.
-Pokud máš servery na VPS/Dedikovaném serveru, nastav Firewall tak, aby herní servery (porty 30001, 30002...) přijímaly spojení **pouze z lokální adresy** (127.0.0.1).
+Pokud máš servery na VPS/Dedikovaném serveru, nastav Firewall tak, aby herní servery (porty 30001, 30002...)
+přijímaly spojení **pouze z lokální adresy** (127.0.0.1).
 
 Tím zajistíš, že jediná cesta dovnitř vede přes Proxy (port 25565).
 

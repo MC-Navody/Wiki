@@ -4,11 +4,13 @@ description: "Jak zpracováváme a chráníme osobní údaje návštěvníků na
 tableOfContents: false
 ---
 
-Tyto zásady ochrany osobních údajů vysvětlují, jakým způsobem zpracováváme a chráníme osobní údaje návštěvníků a uživatelů webových stránek v síti **MC Návody**.
+Tyto zásady ochrany osobních údajů vysvětlují,
+jakým způsobem zpracováváme a chráníme osobní údaje návštěvníků a uživatelů webových stránek v síti **MC Návody**.
 
 ## 1. Správce osobních údajů
 
-Správcem vašich osobních údajů podle čl. 4 bod 7 nařízení Evropského parlamentu a Rady (EU) 2016/679 o ochraně fyzických osob v souvislosti se zpracováním osobních údajů (dále jen: „**GDPR**”) je:
+Správcem vašich osobních údajů podle čl. 4 bod 7 nařízení Evropského parlamentu a Rady (EU)
+2016/679 o ochraně fyzických osob v souvislosti se zpracováním osobních údajů (dále jen: „**GDPR**”) je:
 
 **Fabián Kozel**
 
@@ -36,23 +38,28 @@ Při používání našich služeb může docházet ke zpracování následujíc
 
 ### A. Technické údaje a bezpečnost (Serverové logy)
 
-Pro zajištění bezpečnosti, ochrany proti DDoS útokům a technické funkčnosti stránek zpracováváme technické údaje, které váš prohlížeč automaticky odesílá serveru.
+Pro zajištění bezpečnosti, ochrany proti DDoS útokům a technické funkčnosti stránek zpracováváme technické údaje,
+které váš prohlížeč automaticky odesílá serveru.
 
 * **Rozsah:** IP adresa, čas přístupu, typ prohlížeče, operační systém.
 * **Právní důvod:** Oprávněný zájem Správce na zajištění bezpečnosti a funkčnosti webu.
 
 ### B. Analytika návštěvnosti (Cloudflare Web Analytics)
 
-Pro zlepšování obsahu sledujeme anonymizované statistiky návštěvnosti. Využíváme službu Cloudflare Web Analytics, která je navržena s důrazem na soukromí (tzv. *privacy-first*).
+Pro zlepšování obsahu sledujeme anonymizované statistiky návštěvnosti. Využíváme službu Cloudflare Web Analytics,
+která je navržena s důrazem na soukromí (tzv. *privacy-first*).
 
-* **Rozsah:** Tato služba **nepoužívá** sledovací cookies (client-side state) k identifikaci uživatelů napříč weby. Sleduje pouze agregovaná data o zobrazení stránek a výkonu webu.
+* **Rozsah:** Tato služba **nepoužívá** sledovací cookies (client-side state) k identifikaci uživatelů napříč weby.
+Sleduje pouze agregovaná data o zobrazení stránek a výkonu webu.
 * **Právní důvod:** Oprávněný zájem Správce na vylepšování služeb.
 
 ### C. Vyhledávání (Algolia)
 
 Na webu `mcnavody.eu` využíváme pro vyhledávání službu Algolia.
 
-* **Rozsah:** Při zadání dotazu do vyhledávání může být text dotazu a vaše IP adresa odeslána na servery poskytovatele Algolia za účelem zobrazení relevantních výsledků.
+* **Rozsah:**
+Při zadání dotazu do vyhledávání může být text dotazu a vaše IP adresa odeslána na servery poskytovatele Algolia za
+účelem zobrazení relevantních výsledků.
 * **Právní důvod:** Oprávněný zájem na zajištění funkčnosti vyhledávání.
 
 ### D. Uživatelský obsah (Služba log.mcnavody.eu)
@@ -60,22 +67,30 @@ Pokud využijete službu pro nahrávání logů:
 
 * **Rozsah:** Zpracováváme obsah souborů, které dobrovolně nahrajete.
 
-* **Doba uložení:** Logy jsou uchovávány po dobu 3 měsíců od jejich posledního zobrazení. Poté jsou ze systému automaticky a nenávratně smazány.
+* **Doba uložení:** Logy jsou uchovávány po dobu 3 měsíců od jejich posledního zobrazení.
+Poté jsou ze systému automaticky a nenávratně smazány.
 
-* **Anonymizace:** Systém před uložením automaticky anonymizuje IP adresy nalezené v logu. Originální IP adresy se neukládají.
+* **Anonymizace:** Systém před uložením automaticky anonymizuje IP adresy nalezené v logu.
+Originální IP adresy se neukládají.
 
-* **Upozornění:** I přes automatickou anonymizaci IP adres doporučujeme uživatelům zkontrolovat, zda logy neobsahují jiné citlivé údaje (např. hesla v plaintextu). Nahrané logy jsou dostupné komukoliv, kdo má k dispozici unikátní odkaz.
+* **Upozornění:** I přes automatickou anonymizaci IP adres doporučujeme uživatelům zkontrolovat,
+zda logy neobsahují jiné citlivé údaje (např. hesla v plaintextu). Nahrané logy jsou dostupné komukoliv,
+kdo má k dispozici unikátní odkaz.
 
 ## 4. Kdo má k údajům přístup (Zpracovatelé)
 
-Vaše osobní údaje neprodávám ani nepředávám třetím stranám pro marketingové účely. Pro zajištění chodu webu však využívám prověřené poskytovatele infrastruktury (tzv. zpracovatele):
+Vaše osobní údaje neprodávám ani nepředávám třetím stranám pro marketingové účely.
+Pro zajištění chodu webu však využívám prověřené poskytovatele infrastruktury (tzv. zpracovatele):
 
 1. **Cloudflare, Inc.** (USA/EU) – Poskytovatel CDN (Content Delivery Network), zabezpečení a analytiky.
 2. **Algolia, Inc.** (USA/EU) – Poskytovatel vyhledávacího enginu.
-3. **Hetzner Online GmbH** – Poskytovatel fyzického serveru a hostingu, kde jsou uložena data webů `mcnavody.eu` a `log.mcnavody.eu`.
+3. **Hetzner Online GmbH** – Poskytovatel fyzického serveru a hostingu, kde jsou uložena data webů `mcnavody.eu`
+a `log.mcnavody.eu`.
 4. **Oracle Corporation** – Poskytovatel hostingu pro `status.mcnavody.eu`.
 
-Data mohou být přenášena do třetích zemí (mimo EU), zejména v případě společností Cloudflare a Algolia. Tito poskytovatelé garantují ochranu dat prostřednictvím standardních smluvních doložek (SCC) nebo jiných mechanismů v souladu s GDPR.
+Data mohou být přenášena do třetích zemí (mimo EU), zejména v případě společností Cloudflare a Algolia.
+Tito poskytovatelé garantují ochranu dat prostřednictvím standardních smluvních doložek (SCC)
+nebo jiných mechanismů v souladu s GDPR.
 
 ## 5. Cookies
 
@@ -83,7 +98,8 @@ Naše weby používají minimální množství cookies nebo technologií lokáln
 
 * **Nezbytné:** Ukládání vašich preferencí (např. tmavý/světlý režim, stav zavření bannerů).
 * **Analytické:** Cloudflare Web Analytics (bez cookies).
-* Většina prohlížečů umožňuje cookies zakázat, což však může ovlivnit komfort při používání webu (např. si web nebude pamatovat nastavení vzhledu).
+* Většina prohlížečů umožňuje cookies zakázat, což však může ovlivnit komfort při používání webu (např.
+si web nebude pamatovat nastavení vzhledu).
 
 ## 6. Vaše práva
 

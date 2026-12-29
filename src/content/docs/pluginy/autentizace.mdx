@@ -3,12 +3,14 @@ title: Autentizace
 description: Jak zabezpečit server pro warez hráče pomocí pluginu LibreLogin.
 ---
 
+import {FileTree, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
-import {Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
+Pokud chceš na server pustit i hráče bez originálního Minecraftu (Warez), musíš mít autentizační plugin.
+Bez něj by se kdokoliv mohl připojit za tvůj nick a získat operátorská práva nebo vykrást tvé věci.
 
-Pokud chceš na server pustit i hráče bez originálního Minecraftu (Warez), musíš mít autentizační plugin. Bez něj by se kdokoliv mohl připojit za tvůj nick a získat operátorská práva nebo vykrást tvé věci.
-
-V tomto návodu použijeme moderní plugin **[LibreLogin](https://modrinth.com/plugin/libre-login)**, který funguje skvěle na Velocity i Paperu a podporuje automatické přihlášení pro hráče se zakoupeným Minecraftem. *(Pro nejnovější verze MC 26.x a Velocity 4 existují i aktivně udržované komunitní forky, např. **LibreLogin Next**; samotný LibreLogin i NanoLimbo běží bez problémů na Javě 21 i 25.)*
+V tomto návodu použijeme moderní plugin **[LibreLogin](https://modrinth.com/plugin/libre-login)**,
+který funguje skvěle na Velocity i Paperu a podporuje automatické přihlášení pro hráče se zakoupeným
+Minecraftem. *(Pro nejnovější verze MC 26.x a Velocity 4 existují i aktivně udržované komunitní forky, např. **LibreLogin Next**; samotný LibreLogin i NanoLimbo běží bez problémů na Javě 21 i 25.)*
 
 ## Instalace a Nastavení
 
@@ -21,21 +23,21 @@ Vyber si platformu, kterou používáš.
 
         <Steps>
             1. **Příprava serverů**
-                Potřebuješ jeden "prázdný" server, kde bude hráč během přihlašování. Ideální je
-                **[NanoLimbo](https://github.com/Nan1t/NanoLimbo/releases)** (spotřebuje jen pár MB RAM).
+               Potřebuješ jeden "prázdný" server, kde bude hráč během přihlašování. Ideální je
+               **[NanoLimbo](https://github.com/Nan1t/NanoLimbo/releases)** (spotřebuje jen pár MB RAM).
                 * Pojmenuj tento server v konfiguraci Velocity jako `auth`.
                 * Tvůj hlavní server (kam se hráč připojí po loginu) se bude jmenovat např. `lobby`.
 
             2. **Instalace pluginu**
-                Stáhni **LibreLogin** a vlož ho do složky `/plugins/` na **Velocity proxy**. Restartuj proxy.
+               Stáhni **LibreLogin** a vlož ho do složky `/plugins/` na **Velocity proxy**. Restartuj proxy.
 
             3. **Konfigurace (config.conf)**
-                    Otevři soubor `plugins/LibreLogin/config.conf`.
+               Otevři soubor `plugins/LibreLogin/config.conf`.
 
                     <FileTree>
-                    - plugins/
-                      - LibreLogin/
-                        - **config.conf**
+                        - plugins/
+                          - LibreLogin/
+                            - **config.conf**
                     </FileTree>
 
                     **Sekce Limbo (Před přihlášením):**
@@ -50,9 +52,9 @@ Vyber si platformu, kterou používáš.
                     Kam má být hráč poslán, když zadá správné heslo.
                     ```yaml
                     pass-through {
-                        root = [
-                            "lobby"
-                        ]
+                    root = [
+                    "lobby"
+                    ]
                     }
                     ```
         </Steps>
@@ -63,17 +65,18 @@ Vyber si platformu, kterou používáš.
 
         <Steps>
             1. **Příprava světa**
-                Aby hráči nemohli ničit hlavní svět před přihlášením, vytvoř pro ně speciální svět.
+               Aby hráči nemohli ničit hlavní svět před přihlášením, vytvoř pro ně speciální svět.
                 * Nainstaluj plugin **[Multiverse-Core](https://modrinth.com/plugin/multiverse-core)** a
-                **[VoidGen](https://modrinth.com/plugin/voidgen)**.
-                * Vytvoř svět: `/mv create auth normal -g VoidGen` (v **Multiverse-Core 5** funguje i moderní příznak `--generator VoidGen`).
-                * Nastav spawn: Jdi do světa a napiš `/mv setspawn`.
+                  **[VoidGen](https://modrinth.com/plugin/voidgen)**.
+                * Vytvoř: `/mv create auth normal -g VoidGen` (v **Multiverse-Core 5** funguje i moderní
+                  příznak `--generator VoidGen`).
+                * Nastav: Jdi do světa a napiš `/mv setspawn`.
 
             2. **Instalace pluginu**
-                Stáhni **LibreLogin** a vlož ho do složky `/plugins/`. Restartuj server.
+               Stáhni **LibreLogin** a vlož ho do složky `/plugins/`. Restartuj server.
 
             3. **Konfigurace (config.conf)**
-                    Otevři `plugins/LibreLogin/config.conf`.
+               Otevři `plugins/LibreLogin/config.conf`.
 
                     **Sekce Limbo:**
                     Nastav svět pro přihlašování.
@@ -87,9 +90,9 @@ Vyber si platformu, kterou používáš.
                     Nastav svět, kam se hráč portne po přihlášení (např. `world`).
                     ```yaml
                     pass-through {
-                        root = [
-                            "world"
-                        ]
+                    root = [
+                    "world"
+                    ]
                     }
                     ```
         </Steps>
@@ -110,20 +113,20 @@ Kde se budou ukládat hesla?
     <TabItem label="🗄️ MySQL / MariaDB (Doporučeno)">
         Bezpečnější a rychlejší řešení pro větší servery. Vyžaduje externí databázi.
 
-        V `config.conf` najdi sekci `database` a uprav ji:
+        V `config.conf` najdi sekci `database` a uprav:
 
         ```yaml
         database {
-            type = "mysql"
-            properties {
-                mysql {
-                    database = "librelogin"
-                    host = "localhost"
-                    password = "tvoje_heslo"
-                    port = 3306
-                    user = "tvoj_uzivatel"
-                }
-            }
+        type = "mysql"
+        properties {
+        mysql {
+        database = "librelogin"
+        host = "localhost"
+        password = "tvoje_heslo"
+        port = 3306
+        user = "tvoj_uzivatel"
+        }
+        }
         }
         ```
     </TabItem>
@@ -141,7 +144,8 @@ auto-register = true
 ```
 
 :::caution[Bezpečnost]
-Pokud tuto funkci zapneš, warez hráč se **nebude moci připojit** pod jménem, které vlastní někdo s originálkou. To je správně – chrání to účty pravých majitelů.
+Pokud tuto funkci zapneš, warez hráč se **nebude moci připojit** pod jménem, které vlastní někdo s originálkou.
+To je správně – chrání to účty pravých majitelů.
 :::
 
 ## Migrace z AuthMe
@@ -156,20 +160,20 @@ Přecházíš ze starého AuthMe? LibreLogin umí importovat data.
             ```yaml
             # Nastavení migrace z jiných pluginů
             migration {
-                old-database {
-                    # Pokud jste měli AuthMe na MySQL, vyplňte sekci mysql výše.
-                    # Pokud jste měli AuthMe na SQLite (soubor), vyplňte sekci níže:
-                    sqlite {
-                        # Název souboru, který jsme přesunuli do složky LibreLogin
-                        path="authme.db"
-                    }
-                }
+            old-database {
+              # Pokud jste měli AuthMe na MySQL, vyplňte sekci mysql výše.
+              # Pokud jste měli AuthMe na SQLite (soubor), vyplňte sekci níže:
+            sqlite {
+              # Název souboru, který jsme přesunuli do složky LibreLogin
+            path="authme.db"
+            }
+            }
 
-                # DŮLEŽITÉ: Změňte na true pro spuštění migrace při startu
-                on-next-startup=true
+              # DŮLEŽITÉ: Změňte na true pro spuštění migrace při startu
+            on-next-startup=true
 
-                # Typ migrace. Pro AuthMe SQLite zvolte:
-                type=authme-sqlite
+              # Typ migrace. Pro AuthMe SQLite zvolte:
+            type=authme-sqlite
             }
             ```
 

@@ -3,23 +3,28 @@ title: Herní Servery
 description: Jaký herní server použít pro Minecraft a proč.
 ---
 
-
 import {CardGrid, LinkCard, Steps} from '@astrojs/starlight/components';
 
-Pro mnohé nováčky je celkem překvapení, když zjistí, že servery, na kterých hrají, nejsou v drtivé většině případů "čistý" Minecraft (Vanilla).
+Pro mnohé nováčky je celkem překvapení, když zjistí, že servery, na kterých hrají, nejsou v drtivé většině případů "
+čistý" Minecraft (Vanilla).
 
-Proč tomu tak je? Jednoduše: **Vanilla nepodporuje pluginy.** Bez pluginů si nevytvoříš kvalitní server, nebudeš mít ochranu proti griefingu, permissions systém ani optimalizaci.
+Proč tomu tak je? Jednoduše: **Vanilla nepodporuje pluginy.** Bez pluginů si nevytvoříš kvalitní server,
+nebudeš mít ochranu proti griefingu, permissions systém ani optimalizaci.
 
 ## Historie a Vývoj
 
-CraftBukkit je zde již od nepaměti a za tu dobu z něj vzniklo mnoho dalších modifikací (forků). Zde je zjednodušený rodokmen nejpoužívanějších softwarů:
+CraftBukkit je zde již od nepaměti a za tu dobu z něj vzniklo mnoho dalších modifikací (forků).
+Zde je zjednodušený rodokmen nejpoužívanějších softwarů:
 
 `CraftBukkit` -> `Spigot` -> `Paper` -> `Purpur` / `Leaf`
 
-Každý další "potomek" v této řadě obsahuje vše, co měl jeho předchůdce, ale přidává opravy chyb, lepší výkon a nové funkce. Od verze Minecraftu **26.1** se navíc Paper od Spigotu plně oddělil (hard-fork) a vyvíjí se nezávisle.
+Každý další "potomek" v této řadě obsahuje vše, co měl jeho předchůdce, ale přidává opravy chyb,
+lepší výkon a nové funkce. Od verze Minecraftu **26.1** se navíc Paper od Spigotu plně oddělil (hard-fork)
+a vyvíjí se nezávisle.
 
 :::caution[Varování]
-Silně nedoporučujeme používat různé "no-name" placené forky z pochybných stránek nebo BuiltByBit. Často obsahují zadní vrátka (backdoory), kradený kód nebo jsou nestabilní. Drž se ověřených projektů níže.
+Silně nedoporučujeme používat různé "no-name" placené forky z pochybných stránek nebo BuiltByBit.
+Často obsahují zadní vrátka (backdoory), kradený kód nebo jsou nestabilní. Drž se ověřených projektů níže.
 :::
 
 ## Přehled Softwaru
@@ -29,14 +34,18 @@ Jaký z nich si tedy vybrat? Zde je rozdělení podle účelu.
 ### ❌ Zastaralé (Nepoužívat)
 
 * **CraftBukkit:** Extrémně náročný na výkon, dnes již nepoužitelný.
-* **Spigot:** Ačkoliv byl léta standardem, dnes už nestačí. Chybí mu kritické optimalizace a opravy exploitů, které má Paper.
+* **Spigot:** Ačkoliv byl léta standardem, dnes už nestačí. Chybí mu kritické optimalizace a opravy exploitů,
+které má Paper.
 
 ### 🕊️ Ukončené a neaktivní (Pro starší verze)
 
 Tyto projekty již nejsou aktivně vyvíjeny, ale pro specifické starší verze Minecraftu mohou být stále dobrou volbou.
 
-* **Pufferfish:** Dříve populární výkonnostní fork Paperu pro verze **1.18 – 1.21.x**. Aktivní vývoj hlavní větve se zastavil a verzi 26.x již nepodporuje; jeho optimalizace dnes přebírá **Leaf** a samotný Paper.
-* **Tuinity:** Byl to fork zaměřený na optimalizaci pro verzi **1.16.5**. Jeho funkce byly později včleněny přímo do Paperu.
+* **Pufferfish:** Dříve populární výkonnostní fork Paperu pro verze **1.18 – 1.21.x**.
+Aktivní vývoj hlavní větve se zastavil a verzi 26.x již nepodporuje; jeho optimalizace dnes přebírá **Leaf**
+a samotný Paper.
+* **Tuinity:** Byl to fork zaměřený na optimalizaci pro verzi **1.16.5**.
+Jeho funkce byly později včleněny přímo do Paperu.
 * **Airplane:** Předchůdce Pufferfishe, zaměřený na verzi **1.17**.
 
 ### ✅ Doporučené (Moderní)
@@ -59,34 +68,43 @@ Tyto projekty již nejsou aktivně vyvíjeny, ale pro specifické starší verze
 ## Detailní popis
 
 ### Paper (Základ)
-Paper je bezesporu nejdůležitější software současnosti. Má dostupné verze od 1.8.8 až po nejnovější **26.4.1**. Od verze **26.1** jde o nezávislý hard-fork od Spigotu – sjednotil mimo jiné strukturu složek světů s vanillou (`world/dimensions/minecraft/...`). Zaměřuje se na zlepšení hry ve všech ohledech – optimalizace, oprava duplikačních glitchů a oprava vanillových chyb. Paper je **naprostý základ** a měl by ho používat každý, kdo chce stabilní server.
+Paper je bezesporu nejdůležitější software současnosti. Má dostupné verze od 1.8.8 až po nejnovější **26.4.1**.
+Od verze **26.1** jde o nezávislý hard-fork od Spigotu –
+sjednotil mimo jiné strukturu složek světů s vanillou (`world/dimensions/minecraft/...`).
+Zaměřuje se na zlepšení hry ve všech ohledech – optimalizace, oprava duplikačních glitchů a oprava vanillových chyb.
+Paper je **naprostý základ** a měl by ho používat každý, kdo chce stabilní server.
 
 ### Purpur (Funkce + Výkon)
-Purpur dnes navazuje přímo na Paper (dříve vycházel z Pufferfish) a přidává obrovské množství herních nastavení. Chceš, aby hráči mohli jezdit na mobech? Chceš změnit dosah vesničanů? Povolit Silk Touch na spawner? Purpur to umí. Je to nejoblíbenější volba pro moderní servery typu Survival či Skyblock.
+Purpur dnes navazuje přímo na Paper (dříve vycházel z Pufferfish) a přidává obrovské množství herních nastavení. Chceš,
+aby hráči mohli jezdit na mobech? Chceš změnit dosah vesničanů? Povolit Silk Touch na spawner? Purpur to umí.
+Je to nejoblíbenější volba pro moderní servery typu Survival či Skyblock.
 
 ### Leaf (Maximální výkon)
-Leaf je moderní projekt vycházející z Gale/Paper, který fakticky nahradil neaktivní Pufferfish. Zaměřuje se na opravu věcí, které Paper ještě nevyřešil, a přidává agresivní optimalizace výkonu a sítě. Je to skvělá volba pro moderní verze (1.21+ i 26.x včetně 26.4.1).
+Leaf je moderní projekt vycházející z Gale/Paper, který fakticky nahradil neaktivní Pufferfish.
+Zaměřuje se na opravu věcí, které Paper ještě nevyřešil, a přidává agresivní optimalizace výkonu a sítě.
+Je to skvělá volba pro moderní verze (1.21+ i 26.x včetně 26.4.1).
 
 ### Folia (Specialita)
 Folia je projekt od týmu PaperMC pro **extrémně velké servery**.
 * **Jak to funguje:** Rozdělí svět na nezávislé regiony a každý region počítá na jiném jádře procesoru (multithreading).
 * **Pro koho je:** Pro servery s 500+ hráči na jednom světě.
-* **Nevýhody:** Většina běžných pluginů na Folii **nefunguje**. Vyžaduje speciálně upravené pluginy. Pro běžný server je to zbytečně složité.
+* **Nevýhody:** Většina běžných pluginů na Folii **nefunguje**. Vyžaduje speciálně upravené pluginy.
+Pro běžný server je to zbytečně složité.
 
 ## Jaký software zvolit pro mou verzi?
 
 Zde je naše doporučení podle verze Minecraftu:
 
-| Verze MC | Doporučený Software | Poznámka |
-| :--- | :--- | :--- |
-| **26.x (včetně 26.4.1)** | **Paper**, **Purpur** nebo **Leaf** | Nejnovější verze (vyžaduje Java 25), maximální výkon a podpora nových prvků. |
-| **1.21.x** | **Purpur**, **Leaf** nebo **Pufferfish** | Předchozí generace (Java 21). |
-| **1.20.x** | **Purpur** nebo **Pufferfish** | Stabilní a výkonné. |
-| **1.19.x** | **Purpur** nebo **Pufferfish** | |
-| **1.18.x** | **Purpur** nebo **Pufferfish** | |
-| **1.17.1** | **Purpur** nebo **Airplane** | Airplane byl pro tuto verzi dedikovaný, ale Pufferfish ji zpětně také podporuje. |
-| **1.16.5** | **Tuinity** nebo **Purpur** | Tuinity je pro tuto verzi legendou v optimalizaci. |
-| **1.8.8** | **Paper** | Staré verze jsou nebezpečné a neoptimalizované. Pokud musíš, použij Paper. |
+| Verze MC                 | Doporučený Software                      | Poznámka                                                                         |
+|:-------------------------|:-----------------------------------------|:---------------------------------------------------------------------------------|
+| **26.x (včetně 26.4.1)** | **Paper**, **Purpur** nebo **Leaf**      | Nejnovější verze (vyžaduje Java 25), maximální výkon a podpora nových prvků.     |
+| **1.21.x**               | **Purpur**, **Leaf** nebo **Pufferfish** | Předchozí generace (Java 21).                                                    |
+| **1.20.x**               | **Purpur** nebo **Pufferfish**           | Stabilní a výkonné.                                                              |
+| **1.19.x**               | **Purpur** nebo **Pufferfish**           |                                                                                  |
+| **1.18.x**               | **Purpur** nebo **Pufferfish**           |                                                                                  |
+| **1.17.1**               | **Purpur** nebo **Airplane**             | Airplane byl pro tuto verzi dedikovaný, ale Pufferfish ji zpětně také podporuje. |
+| **1.16.5**               | **Tuinity** nebo **Purpur**              | Tuinity je pro tuto verzi legendou v optimalizaci.                               |
+| **1.8.8**                | **Paper**                                | Staré verze jsou nebezpečné a neoptimalizované. Pokud musíš, použij Paper.       |
 
 ## Instalace
 

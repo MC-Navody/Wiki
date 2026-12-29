@@ -3,7 +3,7 @@ title: Vlastní doména a DNS
 description: Jak nastavit hezkou IP adresu (např. play.moje-domena.cz) místo čísel.
 ---
 
-import { Tabs, TabItem, Steps, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import {CardGrid, LinkCard, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
 Nikdo si nechce pamatovat IP adresu ve tvaru `82.208.17.10:27354`.
 Vlastní doména (např. `mojeserver.cz` nebo `play.super-craft.cz`) vypadá lépe a hráči si ji snáze zapamatují.
@@ -52,7 +52,7 @@ Vyber si situaci, která odpovídá tvému serveru.
 
             2.  Vytvoř nový záznam typu **A**.
 
-            3.  Vyplň údaje:
+            3.  Vyplň:
                 * **Název (Name/Host):** `play` (toto vytvoří play.domena.cz)
                 * **Typ:** `A`
                 * **Data (Cíl/IP):** Tvoje číselná IP adresa (bez portu).
@@ -62,23 +62,27 @@ Vyber si situaci, která odpovídá tvému serveru.
     </TabItem>
 
     <TabItem label="Nestandardní port (např. 27354)">
-        Většina levnějších hostingů ti přidělí port, třeba `27354`. Pokud chceš, aby hráči nemuseli tento port psát, musíš použít **SRV záznam**.
+        Většina levnějších hostingů ti přidělí port, třeba `27354`. Pokud chceš, aby hráči nemuseli tento port psát,
+        musíš použít **SRV záznam**.
 
         **Cíl:** Hráči napíší `hraj.moje-domena.cz` a server je sám přesměruje na port 27354.
 
-        ### Krok A: Zjištění cílové adresy
-        SRV záznam nemůže směřovat na číselnou IP adresu. Musí směřovat na jinou doménu. Máš dvě možnosti:
+        ### Krok: Zjištění cílové adresy
+        SRV záznam nemůže směřovat na číselnou IP adresu. Musí směřovat na jinou doménu. Máš dvě:
 
-        1.  **Použij adresu hostingu (Doporučeno):** Pokud se k serveru připojuješ přes adresu typu `node1.nazevhostingu.cz`, použij ji. Nemusíš nic dalšího vytvářet.
-        2.  **Vytvoř si vlastní:** Pokud máš jen číselnou IP (`82.208...`), vytvoř si pomocný **A záznam** (např. s názvem `node`) a nasměruj ho na tuto IP. Tvůj cíl pak bude `node.moje-domena.cz`.
+        1.  **Použij adresu hostingu (Doporučeno):** Pokud se k serveru připojuješ přes adresu
+            typu `node1.nazevhostingu.cz`, použij ji. Nemusíš nic dalšího vytvářet.
+        2.  **Vytvoř si vlastní:** Pokud máš jen číselnou IP (`82.208...`), vytvoř si pomocný **A záznam** (např. s
+            názvem `node`) a nasměruj ho na tuto IP. Tvůj cíl pak bude `node.moje-domena.cz`.
 
-        ### Krok B: Vytvoření SRV záznamu
+        ### Krok: Vytvoření SRV záznamu
         Teď řekneme, že kdo se připojí na `hraj`, má být přesměrován na konkrétní cíl a port.
 
         <Steps>
             1.  Vytvoř **SRV záznam**.
             2.  **Název (Service/Name):** `_minecraft._tcp.hraj`
-                * Někteří registrátoři mají oddělená políčka pro službu (`_minecraft`), protokol (`_tcp`) a název (`hraj`).
+                * Někteří registrátoři mají oddělená políčka pro službu (`_minecraft`), protokol (`_tcp`) a název
+                  (`hraj`).
                 * Pokud chceš adresu přímo `moje-domena.cz` (bez "hraj"), do názvu dej `@` nebo nech prázdné.
             3.  **Priorita (Priority):** `0`
             4.  **Váha (Weight):** `5`
@@ -86,9 +90,9 @@ Vyber si situaci, která odpovídá tvému serveru.
             6.  **Cíl (Target/Host):** Zde napiš adresu z Kroku A (např. `node1.hostify.cz` nebo `node.moje-domena.cz`).
         </Steps>
 
-        :::caution[Pozor na cíl]
-        Do pole **Cíl** u SRV záznamu nelze napsat číselnou IP adresu! Vždy tam musí být textová doména.
-        :::
+    :::caution[Pozor na cíl]
+    Do pole **Cíl** u SRV záznamu nelze napsat číselnou IP adresu! Vždy tam musí být textová doména.
+    :::
     </TabItem>
 </Tabs>
 

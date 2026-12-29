@@ -3,7 +3,7 @@ name: Produkční nasazení
 on:
   workflow_dispatch:
 
-permissions: {}
+permissions: { }
 
 concurrency:
   group: deploy-production

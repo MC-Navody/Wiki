@@ -3,17 +3,20 @@ title: Podpora Bedrock
 description: Zpřístupnění serveru pro Bedrock hráče (mobily, konzole).
 ---
 
+import {FileTree, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
-import {Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
-
-Pokud chceš umožnit připojení Bedrock hráčům na tvůj server (mobily, konzole, Windows 10/11 edition), stačí ti na to jeden nebo dva pluginy. Vyber si verzi serveru a postupuj podle návodu.
+Pokud chceš umožnit připojení Bedrock hráčům na tvůj server (mobily, konzole, Windows 10/11 edition),
+stačí ti na to jeden nebo dva pluginy. Vyber si verzi serveru a postupuj podle návodu.
 
 ## Jaký režim zvolit?
 
-Rozhodnutí závisí na tom, zda tvůj server vyžaduje originální Minecraft (Java Edition) účet, nebo je přístupný i pro warez.
+Rozhodnutí závisí na tom, zda tvůj server vyžaduje originální Minecraft (Java Edition) účet,
+nebo je přístupný i pro warez.
 
-* **Online Mode:** Bedrock hráč musí mít zakoupenou Javu a propojený účet (přes [link.geysermc.org](https://link.geysermc.org/)).
-* **Offline Mode (Floodgate):** Bedrock hráč se připojí rovnou, server pro něj vytvoří speciální "offline" účet. Toto je nejčastější volba.
+* **Online Mode:** Bedrock hráč musí mít zakoupenou Javu a propojený účet (
+přes [link.geysermc.org](https://link.geysermc.org/)).
+* **Offline Mode (Floodgate):** Bedrock hráč se připojí rovnou, server pro něj vytvoří speciální "offline" účet.
+Toto je nejčastější volba.
 
 ---
 
@@ -25,21 +28,21 @@ Vyber si platformu, na které tvůj server běží:
     <TabItem label="🚀 Velocity (Doporučeno)">
         Velocity je moderní proxy, kde Geyser funguje nejlépe.
 
-        **Potřebné pluginy:**
+    **Potřebné pluginy:**
         * [GeyserMC (Velocity)](https://geysermc.org/download/)
         * [Floodgate (Velocity)](https://geysermc.org/download/?project=floodgate) *(Pouze pro Offline mode)*
 
         <Steps>
-            1. Stáhni plugin(y) a vlož je do složky `/plugins/`.
+            1. Stáhni(y) a vlož je do složky `/plugins/`.
 
             2. Restartuj proxy server.
 
             3. Přejdi do složky `/plugins/Geyser-Velocity/` a otevři `config.yml`.
 
                 <FileTree>
-                - plugins/
-                  - Geyser-Velocity/
-                    - **config.yml**
+                    - plugins/
+                      - Geyser-Velocity/
+                        - **config.yml**
                 </FileTree>
 
             4. Najdi sekci `bedrock` a uprav port (pokud nechceš výchozí):
@@ -53,7 +56,8 @@ Vyber si platformu, na které tvůj server běží:
                 ```
 
             5. **Pouze pro Offline mode (Floodgate):**
-                V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích Geyseru se jmenovala `remote`)* a změň typ ověření (při `address: auto` a nainstalovaném Floodgate na stejné proxy ho Geyser většinou rozpozná automaticky):
+               V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích Geyseru se jmenovala `remote`)* a změň
+               typ ověření (při `address: auto` a nainstalovaném Floodgate na stejné proxy ho Geyser většinou rozpozná):
 
                 ```yaml
                 java:
@@ -61,33 +65,35 @@ Vyber si platformu, na které tvůj server běží:
                   auth-type: floodgate
                 ```
 
-                *Tip:* Pokud některé backend pluginy potřebují využívat Floodgate API, nainstaluj Floodgate i na backend servery, v configu Floodgate na proxy zapni `send-floodgate-data: true` a zkopíruj soubor `key.pem` z proxy do složky `plugins/floodgate/` na backend serverech.
+                *Tip:* Pokud některé backend pluginy potřebují využívat Floodgate API, nainstaluj Floodgate i na backend
+                servery, v configu Floodgate na proxy zapni `send-floodgate-data: true` a zkopíruj soubor `key.pem` z
+                proxy do složky `plugins/floodgate/` na backend serverech.
 
             6. Ulož soubor a restartuj proxy.
         </Steps>
     </TabItem>
 
     <TabItem label="🌊 BungeeCord">
-        Starší typ proxy sítě. *Pozor: Waterfall je již nepodporovaný software.*
+        Starší typ proxy sítě. *Pozor: Waterfall je již nepodporovaný*
 
-        **Potřebné pluginy:**
+    **Potřebné pluginy:**
         * [GeyserMC (BungeeCord)](https://geysermc.org/download/)
         * [Floodgate (BungeeCord)](https://geysermc.org/download/?project=floodgate) *(Pouze pro Offline mode)*
 
         <Steps>
-            1. Stáhni plugin(y) a vlož je do složky `/plugins/`.
+            1. Stáhni(y) a vlož je do složky `/plugins/`.
 
             2. Restartuj proxy server.
 
             3. Přejdi do složky `/plugins/Geyser-BungeeCord/` a otevři `config.yml`.
 
                 <FileTree>
-                - plugins/
-                  - Geyser-BungeeCord/
-                    - **config.yml**
+                    - plugins/
+                      - Geyser-BungeeCord/
+                        - **config.yml**
                 </FileTree>
 
-            4. Najdi sekci `bedrock` a uprav port:
+            4. Najdi sekci `bedrock` a uprav:
 
                 ```yaml
                 bedrock:
@@ -96,7 +102,7 @@ Vyber si platformu, na které tvůj server běží:
                 ```
 
             5. **Pouze pro Offline mode (Floodgate):**
-                V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích se jmenovala `remote`)* a změň typ ověření:
+               V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích se jmenovala `remote`)* a změň typ:
 
                 ```yaml
                 java:
@@ -104,7 +110,9 @@ Vyber si platformu, na které tvůj server běží:
                   auth-type: floodgate
                 ```
 
-                *Tip:* Pokud backend pluginy využívají Floodgate API, nainstaluj Floodgate i na backend servery, na proxy nastav `send-floodgate-data: true` a zkopíruj `key.pem` z proxy do `plugins/floodgate/` na backend serverech.
+                *Tip:* Pokud backend pluginy využívají Floodgate API, nainstaluj Floodgate i na backend servery, na
+                proxy nastav `send-floodgate-data: true` a zkopíruj `key.pem` z proxy do `plugins/floodgate/` na backend
+                serverech.
 
             6. Ulož soubor a restartuj proxy.
         </Steps>
@@ -113,24 +121,24 @@ Vyber si platformu, na které tvůj server běží:
     <TabItem label="🌳 Spigot/Paper">
         Pokud máš jen jeden server bez proxy.
 
-        **Potřebné pluginy:**
+    **Potřebné pluginy:**
         * [GeyserMC (Spigot)](https://geysermc.org/download/)
         * [Floodgate (Spigot)](https://geysermc.org/download/?project=floodgate) *(Pouze pro Offline mode)*
 
         <Steps>
-            1. Stáhni plugin(y) a vlož je do složky `/plugins/`.
+            1. Stáhni(y) a vlož je do složky `/plugins/`.
 
             2. Restartuj server.
 
             3. Přejdi do složky `/plugins/Geyser-Spigot/` a otevři `config.yml`.
 
                 <FileTree>
-                - plugins/
-                  - Geyser-Spigot/
-                    - **config.yml**
+                    - plugins/
+                      - Geyser-Spigot/
+                        - **config.yml**
                 </FileTree>
 
-            4. Najdi sekci `bedrock` a uprav port:
+            4. Najdi sekci `bedrock` a uprav:
 
                 ```yaml
                 bedrock:
@@ -139,7 +147,8 @@ Vyber si platformu, na které tvůj server běží:
                 ```
 
             5. **Pouze pro Offline mode (Floodgate):**
-                V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích se jmenovala `remote`)* a změň typ ověření (při `address: auto` a Floodgate na stejném serveru Geyser typ ověření obvykle detekuje sám):
+               V `config.yml` (Geyser) najdi sekci `java` *(ve starších verzích se jmenovala `remote`)* a změň typ
+               ověření (při `address: auto` a Floodgate na stejném serveru Geyser typ ověření obvykle detekuje):
 
                 ```yaml
                 java:
@@ -154,7 +163,8 @@ Vyber si platformu, na které tvůj server běží:
 
 ## 2. Nastavení prefixu (Pouze Floodgate)
 
-Pokud používáš Floodgate (Offline mode), Bedrock hráči by měli mít před jménem speciální znak (prefix). Je to proto, aby nedocházelo ke konfliktům se jmény Java hráčů (např. Java hráč "Pepa" vs Bedrock hráč "Pepa").
+Pokud používáš Floodgate (Offline mode), Bedrock hráči by měli mít před jménem speciální znak (prefix). Je to proto,
+aby nedocházelo ke konfliktům se jmény Java hráčů (např. Java hráč "Pepa" vs Bedrock hráč "Pepa").
 
 Výchozí prefix je `.`, ale některé pluginy (např. Essentials) tento znak nemají rády.
 
@@ -162,9 +172,9 @@ Výchozí prefix je `.`, ale některé pluginy (např. Essentials) tento znak ne
     1. Otevři `config.yml` ve složce `/plugins/floodgate/`.
 
         <FileTree>
-        - plugins/
-          - floodgate/
-            - **config.yml**
+            - plugins/
+              - floodgate/
+                - **config.yml**
         </FileTree>
 
     2. Najdi `username-prefix` a změň jej například na `*`.
@@ -189,10 +199,10 @@ Jak se hráči připojí, závisí na tom, jakou máš IP adresu a port.
         * **IP:** `play.tvojadomena.cz` (nebo číselná IP)
         * **Port:** `19132` (výchozí)
 
-        :::tip[DNS záznamy]
-        Bedrock edice má často problémy s načítáním **SRV** záznamů. Pro Bedrock hráče je vždy jistější používat přímou
-        **A** doménu (subdoménu) nebo číselnou IP adresu.
-        :::
+    :::tip[DNS záznamy]
+    Bedrock edice má často problémy s načítáním **SRV** záznamů. Pro Bedrock hráče je vždy jistější používat přímou
+    **A** doménu (subdoménu) nebo číselnou IP adresu.
+    :::
     </TabItem>
     <TabItem label="S vlastním portem">
         Pokud jsi v configu změnil port (např. na `40005`), hráči ho musí zadat.
@@ -203,14 +213,19 @@ Jak se hráči připojí, závisí na tom, jakou máš IP adresu a port.
 
 ## 4. Firewall (Důležité!)
 
-Máš-li vlastní VPS/VDS a používáš firewall (např. UFW nebo IPTables), nebo pokud jsi na hostingu, který blokuje porty, musíš **povolit port**, který jsi nastavil v configu Geyseru.
+Máš-li vlastní VPS/VDS a používáš firewall (např. UFW nebo IPTables), nebo pokud jsi na hostingu, který blokuje porty,
+musíš **povolit port**, který jsi nastavil v configu Geyseru.
 
 :::danger[POZOR NA PROTOKOL]
 Bedrock edice komunikuje přes protokol **UDP** (zatímco Java edice používá TCP).
 
-Při povolování portu (např. 19132) se ujisti, že povoluješ **UDP** protokol. Pokud povolíš pouze TCP, Bedrock hráči se nepřipojí!
+Při povolování portu (např. 19132) se ujisti, že povoluješ **UDP** protokol. Pokud povolíš pouze TCP,
+Bedrock hráči se nepřipojí!
 :::
 
 :::tip[Aktualizace Bedrock klientů]
-Bedrock klienti se na mobilech a konzolích aktualizují automaticky – někdy o něco dříve než vyjde aktualizace pro Java server (např. MC 26.4.1). V kombinaci s pluginem **[ViaVersion](/pluginy/jine-verze/)** a pravidelným aktualizováním GeyserMC udržíš cross-play funkční i při vydání nových verzí.
+Bedrock klienti se na mobilech a konzolích aktualizují automaticky –
+někdy o něco dříve než vyjde aktualizace pro Java server (např. MC 26.4.1).
+V kombinaci s pluginem **[ViaVersion](/pluginy/jine-verze/)**
+a pravidelným aktualizováním GeyserMC udržíš cross-play funkční i při vydání nových verzí.
 :::

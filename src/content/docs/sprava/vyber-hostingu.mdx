@@ -3,9 +3,10 @@ title: Výběr hostingu
 description: Srovnání možností, kde provozovat Minecraft server, a jak vybrat ten správný hardware.
 ---
 
-import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+import {CardGrid, LinkCard} from '@astrojs/starlight/components';
 
-Jedním z prvních a nejdůležitějších rozhodnutí, které jako majitel serveru učiníš, je volba místa, kde tvůj server poběží. Kvalitní hosting je základem stabilní hry bez lagů.
+Jedním z prvních a nejdůležitějších rozhodnutí, které jako majitel serveru učiníš, je volba místa,
+kde tvůj server poběží. Kvalitní hosting je základem stabilní hry bez lagů.
 
 ## Možnosti hostování
 
@@ -29,7 +30,8 @@ Existují čtyři hlavní způsoby, jak hostovat Minecraft server.
 ---
 
 ### 1. Game Hosting (Pronájem serveru)
-Toto je nejčastější volba pro většinu majitelů serverů. Zaplatíš si službu u firmy, která se specializuje na herní servery.
+Toto je nejčastější volba pro většinu majitelů serverů. Zaplatíš si službu u firmy,
+která se specializuje na herní servery.
 
 * **✅ Výhody:**
   * **Jednoduchost:** Dostaneš přístup do webového panelu, kde server ovládáš klikáním.
@@ -79,7 +81,8 @@ Server spustíš na svém domácím počítači.
 
 :::caution[Síť a Bezpečnost]
 Aby se k tobě mohli připojit ostatní, potřebuješ **veřejnou IP adresu**.
-Pokud ji nemáš, můžeš využít tunelovací služby jako **[playit.gg](https://playit.gg/)**, které ti vytvoří adresu bez nutnosti zásahu do routeru.
+Pokud ji nemáš, můžeš využít tunelovací služby jako **[playit.gg](https://playit.gg/)**,
+které ti vytvoří adresu bez nutnosti zásahu do routeru.
 
 **Bezpečnost:** Zveřejněním své IP adresy riskuješ DDoS útoky, které ti mohou "shodit" internet v celé domácnosti.
 :::
@@ -89,20 +92,26 @@ Pokud ji nemáš, můžeš využít tunelovací služby jako **[playit.gg](https
 Při výběru hostingu nebo VPS se nenech zlákat pouze velkými čísly.
 
 ### Procesor (CPU)
-Minecraft server (Java) běží primárně na **jednom hlavním vlákně**. Nezáleží tedy tolik na tom, kolik má procesor jader (16, 32...), ale jak silné je **jedno jádro** (Single-thread performance).
+Minecraft server (Java) běží primárně na **jednom hlavním vlákně**. Nezáleží tedy tolik na tom,
+kolik má procesor jader (16, 32...), ale jak silné je **jedno jádro** (Single-thread performance).
 
-* **Co hledat:** Moderní desktopové procesory (např. Ryzen 5000/7000/9000 série nebo moderní Intel Core i7/i9 / Core Ultra).
-* **Čemu se vyhnout:** Starým serverovým procesorům (Intel Xeon), které sice mají hodně jader, ale pro Minecraft jsou pomalé.
+* **Co hledat:** Moderní desktopové procesory (např. Ryzen 5000/7000/9000 série nebo moderní Intel Core i7/i9 /
+Core Ultra).
+* **Čemu se vyhnout:** Starým serverovým procesorům (Intel Xeon), které sice mají hodně jader,
+ale pro Minecraft jsou pomalé.
 
 ### Operační paměť (RAM)
-Neexistuje univerzální tabulka, kolik RAM potřebuješ. Záleží na verzi hry (novější verze jako 1.21 či 26.x včetně 26.4.1 jsou náročnější), typu serveru (Vanilla vs. Modovaný) a počtu pluginů.
+Neexistuje univerzální tabulka, kolik RAM potřebuješ. Záleží na verzi hry (
+novější verze jako 1.21 či 26.x včetně 26.4.1 jsou náročnější), typu serveru (Vanilla vs. Modovaný) a počtu pluginů.
 
 * Začni s menší hodnotou a v případě potřeby navyšuj.
-* **Pozor:** Příliš mnoho RAM (např. 32GB pro malý server) může být na škodu kvůli chování Java Garbage Collectoru, který může způsobovat záseky při čištění paměti.
+* **Pozor:** Příliš mnoho RAM (např. 32GB pro malý server) může být na škodu kvůli chování Java Garbage Collectoru,
+který může způsobovat záseky při čištění paměti.
 
 ### Úložiště (Disk)
 Zde je volba jednoduchá: **Vždy vyžaduj NVMe SSD.**
-Klasické HDD disky jsou pro Minecraft naprosto nepoužitelné (pomalé načítání chunků). SATA SSD jsou použitelné, ale NVMe je dnes standardem pro plynulý chod.
+Klasické HDD disky jsou pro Minecraft naprosto nepoužitelné (pomalé načítání chunků). SATA SSD jsou použitelné,
+ale NVMe je dnes standardem pro plynulý chod.
 
 ## Lokace serveru
 

@@ -3,10 +3,11 @@ title: Skiny
 description: Jak zprovoznit skiny na warez (offline) serveru.
 ---
 
+import {CardGrid, FileTree, LinkCard, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
-import {CardGrid, LinkCard, Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
-
-Pokud na serveru povolíš připojení warez hráčů (`online-mode=false`), server přestane komunikovat se servery Mojangu pro ověřování relací. Vedlejším efektem je, že **přestane stahovat skiny**, takže všichni hráči vypadají jako Steve nebo Alex.
+Pokud na serveru povolíš připojení warez hráčů (`online-mode=false`),
+server přestane komunikovat se servery Mojangu pro ověřování relací. Vedlejším efektem je,
+že **přestane stahovat skiny**, takže všichni hráči vypadají jako Steve nebo Alex.
 
 Tento problém naštěstí řeší pluginy, které skiny stahují "bokem" přímo od Mojangu a aplikují je na hráče.
 
@@ -15,9 +16,11 @@ Tento problém naštěstí řeší pluginy, které skiny stahují "bokem" přím
 Toto je absolutní standard. Plugin funguje spolehlivě, podporuje URL skiny a má obrovskou komunitu.
 
 <CardGrid>
-    <LinkCard title="SkinsRestorer" href="https://hangar.papermc.io/SRTeam/SkinsRestorer" target="_blank" rel="noopener noreferrer"
+    <LinkCard title="SkinsRestorer" href="https://hangar.papermc.io/SRTeam/SkinsRestorer" target="_blank"
+              rel="noopener noreferrer"
               description="Stáhnout z Hangaru (Doporučeno)" icon="rocket"/>
-    <LinkCard title="SkinsRestorer" href="https://www.spigotmc.org/resources/skinsrestorer.2124/" target="_blank" rel="noopener noreferrer"
+    <LinkCard title="SkinsRestorer" href="https://www.spigotmc.org/resources/skinsrestorer.2124/" target="_blank"
+              rel="noopener noreferrer"
               description="Stáhnout ze Spigotu" icon="external"/>
 </CardGrid>
 
@@ -27,16 +30,19 @@ Kam plugin nahrát? To záleží na tom, jaký máš typ serveru.
 
 <Tabs>
     <TabItem label="🚀 Velocity / Bungee (Síť)">
-        Pokud máš síť serverů (Proxy + Lobby + Survival), v aktuálním **SkinsRestorer v15+** je **vyžadováno** mít plugin nainstalovaný na proxy **i na všech backend serverech**.
+        Pokud máš síť serverů (Proxy + Lobby + Survival), v aktuálním **SkinsRestorer v15+** je **vyžadováno** mít
+        plugin nainstalovaný na proxy **i na všech backend serverech**.
 
         <Steps>
             1. Stáhni **SkinsRestorer**.
-            2. Nahraj ho do složky `plugins` na **Proxy serveru** (Velocity nebo BungeeCord) **a zároveň na všechny herní servery** (Paper, Purpur, Leaf).
+            2. Nahraj ho do
+               složky `plugins` na **Proxy serveru** (Velocity nebo BungeeCord) **a zároveň na všechny herní servery** (Paper, Purpur, Leaf).
             3. Backend servery se automaticky přepnou do režimu Proxy Mode (`server.proxyMode.detection: AUTO`).
             4. Restartuj celou síť (proxy i herní servery).
         </Steps>
 
-        *Výhoda: Díky pluginu na backend serverech se skin obnoví okamžitě bez nutnosti odpojení a fungují i GUI menu (`/skins`).*
+        *Výhoda: Díky pluginu na backend serverech se skin obnoví okamžitě bez nutnosti odpojení a fungují i GUI menu
+        (`/skins`).*
     </TabItem>
 
     <TabItem label="📜 Paper / Spigot (Jeden server)">
@@ -61,16 +67,18 @@ Po instalaci mohou hráči používat tyto příkazy:
 
 ### Konfigurace (Databáze)
 
-V **SkinsRestorer v15+** již **není nutné** nastavovat MySQL/PostgreSQL pro běžnou synchronizaci skinů v síti – proxy ukládá data sama a předává skiny na backend servery automaticky.
+V **SkinsRestorer v15+** již **není nutné** nastavovat MySQL/PostgreSQL pro běžnou synchronizaci skinů v síti –
+proxy ukládá data sama a předává skiny na backend servery automaticky.
 
-Sdílenou MySQL databázi nastav pouze tehdy, pokud používáš jiné backend pluginy, které přímo volají **SkinsRestorer Java API** (v takovém případě na backendech zapni také `server.proxyMode.api: true`).
+Sdílenou MySQL databázi nastav pouze tehdy, pokud používáš jiné backend pluginy,
+které přímo volají **SkinsRestorer Java API** (v takovém případě na backendech zapni také `server.proxyMode.api: true`).
 
 Otevři `plugins/skinsrestorer/config.yml` (na Velocity) nebo `plugins/SkinsRestorer/config.yml` (na Paperu):
 
 <FileTree>
-- plugins/
-  - SkinsRestorer/
-    - **config.yml**
+    - plugins/
+      - SkinsRestorer/
+        - **config.yml**
 </FileTree>
 
 ```yaml
@@ -88,25 +96,29 @@ database:
 ```
 
 :::caution[Bezpečnost připojení k databázi]
-Volba `sslMode=trust` přeskakuje ověření TLS certifikátu databáze – pro lokální připojení (`127.0.0.1`) je to běžné, ale pokud se připojuješ ke vzdálené databázi přes síť, použij `sslMode=verify-full` (případně `verify-ca`) s platným TLS certifikátem.
+Volba `sslMode=trust` přeskakuje ověření TLS certifikátu databáze – pro lokální připojení (`127.0.0.1`) je to běžné,
+ale pokud se připojuješ ke vzdálené databázi přes síť, použij `sslMode=verify-full` (případně `verify-ca`)
+s platným TLS certifikátem.
 :::
 
 ---
 
 ## 2. CMI (Alternativa)
 
-Pokud používáš plugin **CMI** (Content Management Interface) a nechceš instalovat SkinsRestorer, můžeš využít jeho vestavěnou funkci.
+Pokud používáš plugin **CMI** (Content Management Interface) a nechceš instalovat SkinsRestorer,
+můžeš využít jeho vestavěnou funkci.
 
 :::caution[Omezení]
-CMI řešení skinů funguje **pouze na backend serverech** (Spigot/Paper). Pokud máš proxy síť, CMI skiny se nemusí načíst správně při přepínání serverů. Pro sítě vždy doporučujeme SkinsRestorer na proxy.
+CMI řešení skinů funguje **pouze na backend serverech** (Spigot/Paper). Pokud máš proxy síť,
+CMI skiny se nemusí načíst správně při přepínání serverů. Pro sítě vždy doporučujeme SkinsRestorer na proxy.
 :::
 
 V souboru `plugins/CMI/config.yml` najdi sekci **Skins**:
 
 <FileTree>
-- plugins/
-  - CMI/
-    - **config.yml**
+    - plugins/
+      - CMI/
+        - **config.yml**
 </FileTree>
 
 ```yaml
@@ -124,4 +136,5 @@ Skins:
 
 ### Hráči s Bedrock edicí (Geyser)
 
-SkinsRestorer by měl automaticky detekovat hráče z Geyseru a ponechat jim jejich Bedrock skin. Pokud to nefunguje, zkontroluj v configu SkinsRestoreru, zda je povolena integrace s Floodgate.
+SkinsRestorer by měl automaticky detekovat hráče z Geyseru a ponechat jim jejich Bedrock skin. Pokud to nefunguje,
+zkontroluj v configu SkinsRestoreru, zda je povolena integrace s Floodgate.

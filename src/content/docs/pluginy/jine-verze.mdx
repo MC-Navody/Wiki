@@ -3,16 +3,17 @@ title: Podpora jiných verzí
 description: Jak umožnit připojení hráčů se starším i novějším klientem.
 ---
 
+import {CardGrid, FileTree, LinkCard, Steps, TabItem, Tabs} from '@astrojs/starlight/components';
 
-import {CardGrid, LinkCard, Steps, TabItem, Tabs, FileTree} from '@astrojs/starlight/components';
-
-Ve výchozím stavu Minecraft vyžaduje, aby verze serveru a klienta byla **naprosto shodná**. Pokud máš server na verzi 26.4.1, připojí se jen hráči s klientem 26.4.1.
+Ve výchozím stavu Minecraft vyžaduje, aby verze serveru a klienta byla **naprosto shodná**.
+Pokud máš server na verzi 26.4.1, připojí se jen hráči s klientem 26.4.1.
 
 Aby se mohli připojit i ostatní, potřebuješ sadu pluginů, které překládají packety mezi serverem a hráčem.
 
 ## Rozdíl mezi pluginy
 
-Mnoho lidí si myslí, že stačí stáhnout jen ViaVersion. To je ale omyl. Existují tři hlavní pluginy, každý dělá něco jiného:
+Mnoho lidí si myslí, že stačí stáhnout jen ViaVersion. To je ale omyl. Existují tři hlavní pluginy,
+každý dělá něco jiného:
 
 ### 1. ViaVersion
 Umožňuje připojení **novějších klientů** na **starší server**.
@@ -45,7 +46,7 @@ To záleží na tom, jak je tvůj server nastavený.
         * Hráč může měnit verze serverů (Lobby 26.4 -> Survival 1.21) bez odpojování.
         * Stačí nastavit jen jednou.
 
-        *Poznámka: Ujisti se, že stahuješ verzi pluginu určenou pro Velocity/BungeeCord!*
+        *Poznámka: Ujisti se, že stahuješ verzi pluginu určenou pro!*
     </TabItem>
 
     <TabItem label="📜 Paper / Spigot (Jeden server)">
@@ -59,36 +60,41 @@ To záleží na tom, jak je tvůj server nastavený.
 <Steps>
 
     1. **Stáhni potřebné pluginy**
-        Vyber si kombinaci podle toho, jaké verze chceš podporovat.
+       Vyber si kombinaci podle toho, jaké verze chceš podporovat.
 
         <CardGrid>
-            <LinkCard title="ViaVersion" href="https://hangar.papermc.io/ViaVersion/ViaVersion" target="_blank" rel="noopener noreferrer"
+            <LinkCard title="ViaVersion" href="https://hangar.papermc.io/ViaVersion/ViaVersion" target="_blank"
+                      rel="noopener noreferrer"
                       description="Základ. Povolí novější verze na starším serveru."/>
-            <LinkCard title="ViaBackwards" href="https://hangar.papermc.io/ViaVersion/ViaBackwards" target="_blank" rel="noopener noreferrer"
+            <LinkCard title="ViaBackwards" href="https://hangar.papermc.io/ViaVersion/ViaBackwards" target="_blank"
+                      rel="noopener noreferrer"
                       description="Doplněk. Povolí starší verze (do 1.9) na novém serveru."/>
-            <LinkCard title="ViaRewind" href="https://hangar.papermc.io/ViaVersion/ViaRewind" target="_blank" rel="noopener noreferrer"
+            <LinkCard title="ViaRewind" href="https://hangar.papermc.io/ViaVersion/ViaRewind" target="_blank"
+                      rel="noopener noreferrer"
                       description="Doplněk. Povolí verzi 1.8 na novém serveru."/>
         </CardGrid>
 
     2. **Nahraj je na server**
-        Vlož stažené `.jar` soubory do složky `plugins` (buď na Proxy, nebo na Serveru, viz výše).
+       Vlož stažené `.jar` soubory do složky `plugins` (buď na Proxy, nebo na Serveru, viz výše).
 
         <FileTree>
-        - plugins/
-          - **ViaVersion.jar**
-          - **ViaBackwards.jar**
-          - **ViaRewind.jar**
+            - plugins/
+              - **ViaVersion.jar**
+              - **ViaBackwards.jar**
+              - **ViaRewind.jar**
         </FileTree>
 
     3. **Restartuj server**
-        Pluginy se načtou a vygenerují config.
+       Pluginy se načtou a vygenerují config.
 
 </Steps>
 
 ## Časté otázky a problémy
 
 ### Jak je to s bloky?
-Pokud se hráč s verzí **1.8** připojí na server **26.4.1**, neuvidí nové bloky (Netherite, Copper, Crafter, ledové krystaly, rampouchy a další nové bloky z verzí 26.x včetně 26.4 atd.). ViaVersion je musí nahradit něčím, co 1.8 zná (např. Stone).
+Pokud se hráč s verzí **1.8** připojí na server **26.4.1**, neuvidí nové bloky (Netherite, Copper, Crafter,
+ledové krystaly, rampouchy a další nové bloky z verzí 26.x včetně 26.4 atd.). ViaVersion je musí nahradit něčím,
+co 1.8 zná (např. Stone).
 * Hra může vypadat pro starší klienty "divně".
 * Hráči na starších verzích nemohou používat nové funkce (plavání, Elytra, druhá ruka - offhand).
 
@@ -96,4 +102,6 @@ Pokud se hráč s verzí **1.8** připojí na server **26.4.1**, neuvidí nové 
 1.  Zkontroluj, zda máš na serveru **ViaVersion**.
 2.  Pokud chceš podporovat starší verze, zkontroluj, zda máš i **ViaBackwards**.
 3.  Zkontroluj v konzoli, zda se pluginy správně načetly (žádné červené chyby při startu).
-4.  Krátce po vydání nové verze hry (jako 26.4.1) může být potřeba stáhnout nejnovější DEV build z [ViaVersion CI](https://ci.viaversion.com/), pokud se stabilní verze ještě neobjevila na Hangaru.
+4.  Krátce po vydání nové verze hry (jako 26.4.1)
+může být potřeba stáhnout nejnovější DEV build z [ViaVersion CI](https://ci.viaversion.com/),
+pokud se stabilní verze ještě neobjevila na Hangaru.
